@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>沈阳房产办事向导</title>
+<style>
+body{font-family:sans-serif;background:#f6f6f6;color:#333;font-size:15px;margin:0;padding-bottom:110px}
+.card{background:#fff;border-radius:12px;margin:10px 12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.btn{display:block;background:#1a7f37;color:#fff;border-radius:10px;padding:12px 0;text-align:center;margin:8px 12px;text-decoration:none;font-size:15px}
+.btn.plain{background:#fff;color:#1a7f37;border:2px solid #1a7f37}
+.h-title{font-size:17px;font-weight:bold;margin-bottom:5px}
+.muted{color:#999;font-size:12px}
+.special-tag{display:inline-block;background:#fff3e3;color:#c9610f;border:1px solid #f0c78a;border-radius:6px;font-size:11px;padding:1px 7px;margin-left:7px}
+.screen{display:none}
+.screen.active{display:block}
+.identity-item,.purpose-item{display:flex;align-items:center;padding:11px 3px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.i-icon{width:42px;height:42px;border-radius:11px;background:#eaf4ec;color:#1a7f37;display:flex;align-items:center;justify-content:center;font-size:20px;margin-right:11px;flex:none}
+.i-name{font-size:15px;font-weight:bold}
+.i-desc{font-size:12px;color:#999;margin-top:3px}
+.arrow{margin-left:auto;color:#ccc;font-size:17px;padding-left:9px}
+.q-title{font-size:16px;font-weight:bold;margin-bottom:12px}
+.q-option{display:flex;align-items:center;padding:11px 11px;border:2px solid #eee;border-radius:9px;margin-bottom:9px;cursor:pointer}
+.q-option.active{border-color:#1a7f37;background:#eaf4ec;color:#1a7f37}
+.q-dot{width:15px;height:15px;border-radius:50%;border:2px solid #ccc;margin-right:9px;flex:none}
+.q-actions{display:flex;padding:8px 12px;gap:9px}
+.q-actions .btn{flex:1;margin:0}
+.step-bar{height:9px;background:#eee;border-radius:5px;margin-top:9px;overflow:hidden}
+.step-bar-inner{height:100%;background:#1a7f37}
+.step-title{font-size:16px;font-weight:bold;margin-top:7px}
+.item-type{font-size:12px;color:#1a7f37;font-weight:bold;margin-bottom:5px}
+.item-text{font-size:13px;line-height:1.5}
+.item-note{font-size:11px;color:#777;margin-top:5px}
+.office-chip{border:2px solid #eaf4ec;border-radius:9px;padding:11px;margin-bottom:9px;background:#fafdfb;cursor:pointer}
+.oc-name{font-size:13px;font-weight:bold}
+.oc-addr{font-size:11px;color:#666;margin-top:3px}
+.oc-nav{font-size:11px;color:#1a7f37;margin-top:5px}
+.cl-gtitle{font-size:14px;font-weight:bold;margin:10px 0 5px}
+.cl-item{padding:9px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px}
+.cl-text{font-size:12px;flex:1}
+.cl-text.done{text-decoration:line-through;color:#999}
+.cl-note{font-size:10px;color:#888;margin-left:24px;margin-bottom:6px}
+.o-item{padding:11px 3px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.o-name{font-size:14px;font-weight:bold}
+.o-addr{font-size:11px;color:#666;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:20;padding:13px}
+.modal.show{display:flex}
+.modal-panel{background:#fff;border-radius:11px;padding:14px;width:100%;max-width:420px;max-height:75vh;overflow:auto}
+.modal-btns{display:flex;gap:9px;margin-top:12px}
+.modal-btns a,.modal-btns button{flex:1;text-align:center;padding:10px 0;border-radius:8px;text-decoration:none;font-size:13px}
+.t-name{font-size:13px;font-weight:bold;margin-bottom:4px}
+.t-detail{font-size:12px;color:#444;line-height:1.45;margin-bottom:9px}
+.f-q{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;padding:9px 0;cursor:pointer}
+.f-a{font-size:12px;line-height:1.45;padding-bottom:9px;border-bottom:1px solid #f0f0f0}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #eee;z-index:10}
+.nav a{flex:1;text-align:center;padding:9px 0;font-size:11px;color:#999;text-decoration:none}
+.nav a.active{color:#1a7f37;font-weight:bold}
+header{padding:13px 14px;background:#1a7f37;color:#fff;font-size:16px;font-weight:bold;display:flex;justify-content:space-between}
+header .back{font-size:13px;font-weight:normal;cursor:pointer}
+.footer-note{text-align:center;padding:16px;font-size:10px;color:#999}
+</style>
+</head>
+<body>
+<header><span id="hdTitle">沈阳房产办事向导</span><span class="back" id="hdBack" onclick="goBack()" style="display:none">‹ 返回</span></header>
+<div class="screen active" id="sHome">
+ <div class="card"><div class="h-title">你办哪种房产事？</div><div class="muted">选择身份，为你生成办理向导</div></div>
+ <div class="card" id="identityList"></div>
+</div>
+<div class="screen" id="sPurpose">
+ <div class="card"><div class="h-title" id="purposeIdentity"></div><div class="muted">请选择你要办的具体事项</div></div>
+ <div class="card" id="purposeList"></div>
+</div>
+<div class="screen" id="sQuestion">
+ <div class="muted" style="text-align:center;padding:8px" id="qProgress"></div>
+ <div class="card"><div class="q-title" id="qTitle"></div><div id="qOptions"></div></div>
+ <div class="q-actions">
+  <div class="btn plain" id="qPrev" onclick="qPrev()" style="display:none">上一步</div>
+  <div class="btn" id="qNext" onclick="qNext()">下一步</div>
+ </div>
+</div>
+<div class="screen" id="sGuide">
+ <div class="card">
+  <div class="muted" id="gProgress"></div>
+  <div class="step-bar"><div class="step-bar-inner" id="gBar"></div></div>
+  <div class="step-title" id="gTitle"></div>
+ </div>
+ <div id="gContent"></div>
+ <div class="q-actions">
+  <div class="btn plain" id="gPrev" onclick="gPrev()" style="display:none">上一步</div>
+  <div class="btn" id="gNext" onclick="gNext()">下一步</div>
+ </div>
+</div>
+<div class="screen" id="sChecklist">
+ <div class="card"><div class="h-title">材料待办清单</div><div class="muted">可勾选进度；清单可分享给家人</div></div>
+ <div id="clGroups"></div>
+ <div class="q-actions"><div class="btn" onclick="shareList()">分享清单给家人</div></div>
+</div>
+<div class="screen" id="sOffices">
+ <div class="card"><input style="width:100%;padding:9px;border:2px solid #eee;border-radius:9px;font-size:13px" id="oSearch" placeholder="搜索机构名称/区" oninput="oFilter()"></div>
+ <div class="card" id="oList"></div>
+</div>
+<div class="screen" id="sTax">
+ <div class="card"><div class="h-title">税费速查</div><div class="muted" id="taxDisclaimer"></div></div>
+ <div class="card" id="taxItems"></div>
+ <div class="card"><div class="t-name">缴税方式</div><div id="payWays"></div></div>
+ <div class="footer-note" id="taxFooter"></div>
+</div>
+<div class="screen" id="sFaq">
+ <div class="card"><div class="h-title">常见问题</div></div>
+ <div class="card" id="faqList"></div>
+</div>
+<div class="nav">
+ <a href="#" onclick="showScreen('sHome')" id="navHome">首页</a>
+ <a href="#" onclick="showScreen('sOffices')" id="navOffices">机构</a>
+ <a href="#" onclick="showScreen('sTax')" id="navTax">税费</a>
+ <a href="#" onclick="showScreen('sFaq')" id="navFaq">问答</a>
+</div>
+<div class="modal" id="officeModal"><div class="modal-panel" id="officePanel"></div></div>
+<script src="data/data.js"></script>
+<script>
+
+const S = SYFC;
+let state = { identity:'', purpose:'', answers:{}, qIdx:0, sel:null, guide:{steps:[], cur:0} };
+function $(id){return document.getElementById(id)}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  const m={sHome:'navHome',sOffices:'navOffices',sTax:'navTax',sFaq:'navFaq'};
+  if(m[id])document.getElementById(m[id]).classList.add('active');
+  document.getElementById('hdBack').style.display=(['sHome','sOffices','sTax','sFaq'].indexOf(id)===-1)?'inline':'none';
+}
+// home
+function renderHome(){
+  const el=$('identityList');el.innerHTML='';
+  S.scenarios.identities.forEach(it=>{
+    const d=document.createElement('div');
+    d.className='identity-item';
+    d.innerHTML='<div class="i-icon">'+it.icon+'</div><div><div class="i-name">'+it.name+'</div><div class="i-desc">'+it.desc+'</div></div><div class="arrow">›</div>';
+    d.onclick=()=>{state.identity=it.id;renderPurpose();showScreen('sPurpose');};
+    el.appendChild(d);
+  });
+}
+function renderPurpose(){
+  $('purposeIdentity').textContent=(S.scenarios.identities.find(x=>x.id===state.identity)||{}).name||'';
+  const el=$('purposeList');el.innerHTML='';
+  (S.scenarios.purposes[state.identity]||[]).forEach(p=>{
+    const d=document.createElement('div');
+    d.className='purpose-item';
+    d.innerHTML='<div><div class="i-name">'+p.name+'</div><div class="i-desc">'+p.brief+'</div></div><div class="arrow">›</div>';
+    d.onclick=()=>{state.purpose=p.id;startQuestion();};
+    el.appendChild(d);
+  });
+}
+function goBack(){
+  if(state.qIdx>0||state.guide.cur>0){} 
+  if(document.getElementById('sQuestion').classList.contains('active')){showScreen('sPurpose');}
+  else if(document.getElementById('sGuide').classList.contains('active')){showScreen('sPurpose');}
+  else if(document.getElementById('sChecklist').classList.contains('active')){showScreen('sGuide');}
+  else showScreen('sHome');
+}
+function startQuestion(){
+  state.answers={};state.qIdx=0;state.sel=null;
+  const qs=S.scenarios.questions[state.purpose]||[];
+  state.questions=qs;
+  renderQuestion();showScreen('sQuestion');
+}
+function renderQuestion(){
+  const qs=state.questions||[];
+  $('qProgress').textContent='第'+(state.qIdx+1)+'题 / 共'+qs.length+'题';
+  const q=qs[state.qIdx];
+  $('qTitle').textContent=q.title;
+  const el=$('qOptions');el.innerHTML='';
+  (q.options||[]).forEach(o=>{
+    const d=document.createElement('div');
+    d.className='q-option'+(state.sel===o.value?' active':'');
+    d.innerHTML='<div class="q-dot"></div><div>'+o.label+'</div>';
+    d.onclick=()=>{state.sel=o.value;renderQuestion();};
+    el.appendChild(d);
+  });
+  $('qPrev').style.display=state.qIdx>0?'block':'none';
+  $('qNext').textContent=state.qIdx===qs.length-1?'完成问卷，开始向导':'下一步';
+}
+function qPrev(){if(state.qIdx>0){state.qIdx--;state.sel=state.answers[state.questions[state.qIdx].id]||null;renderQuestion();}}
+function qNext(){
+  const q=state.questions[state.qIdx];
+  if(state.sel==null){alert('请选择一个选项');return;}
+  state.answers[q.id]=state.sel;
+  if(state.qIdx<state.questions.length-1){state.qIdx++;state.sel=state.answers[state.questions[state.qIdx].id]||null;renderQuestion();}
+  else startGuide();
+}
+function matchWhen(when,answers){
+  if(!when)return true;
+  return Object.keys(when).every(k=>{const vals=when[k];const cur=answers[k];return Array.isArray(vals)?vals.indexOf(cur)!==-1:String(cur)===String(vals);});
+}
+function startGuide(){
+  const sc=S.scenarios.scenarios[state.purpose];
+  if(!sc){alert('该场景向导数据建设中');showScreen('sPurpose');return;}
+  state.guide={steps:sc.steps,cur:0};
+  renderGuide();showScreen('sGuide');
+}
+function renderGuide(){
+  const g=state.guide;const step=g.steps[g.cur];
+  $('gProgress').textContent='第'+(g.cur+1)+'步 / 共'+g.steps.length+'步';
+  $('gBar').style.width=((g.cur+1)/g.steps.length*100)+'%';
+  $('gTitle').textContent=step.title;
+  const typeMap={material:'📄 准备材料',process:'⚙️ 怎么办',tax:'💰 税费',note:'💡 提示'};
+  const items=(step.items||[]).filter(it=>matchWhen(it.showWhen,state.answers));
+  let html='';
+  items.forEach(it=>{
+    html+='<div class="card"><div class="item-type">'+(typeMap[it.type]||it.type)+'</div>';
+    html+='<div class="item-text">'+it.content+'</div>';
+    if(it.note)html+='<div class="item-note">'+it.note+'</div>';
+    if(it.special)html+='<div><span class="special-tag">特殊情况</span></div>';
+    html+='</div>';
+  });
+  if(step.offices&&step.offices.length){
+    html+='<div class="card"><div class="item-type">📍 去哪里办</div>';
+    step.offices.forEach(oid=>{
+      const o=S.offices.list.find(x=>x.id===oid);
+      if(!o)return;
+      html+='<div class="office-chip" onclick="openOfficeModal(\''+oid+'\')"><div class="oc-name">'+o.name+'</div><div class="oc-addr">'+o.address+'</div><div class="oc-nav">导航去 ›</div></div>';
+    });
+    html+='</div>';
+  }
+  $('gContent').innerHTML=html;
+  $('gPrev').style.display=g.cur>0?'block':'none';
+  $('gNext').textContent=g.cur===g.steps.length-1?'完成，查看待办清单':'下一步';
+}
+function gPrev(){if(state.guide.cur>0){state.guide.cur--;renderGuide();}}
+function gNext(){
+  if(state.guide.cur<state.guide.steps.length-1){state.guide.cur++;renderGuide();return;}
+  renderChecklist();showScreen('sChecklist');
+}
+function renderChecklist(){
+  const sc=S.scenarios.scenarios[state.purpose];
+  const el=$('clGroups');el.innerHTML='';
+  sc.steps.forEach((step,si)=>{
+    const items=(step.items||[]).filter(it=>it.type==='material'&&matchWhen(it.showWhen,state.answers));
+    if(!items.length)return;
+    let html='<div class="cl-gtitle">'+step.title+'</div>';
+    items.forEach((it,idx)=>{
+      const key='s'+si+'_'+idx;
+      const done=!!(JSON.parse(localStorage.getItem('webcl')||'{}')[key]);
+      html+='<div class="cl-item"><input type="checkbox" class="cl-cb" '+(done?'checked':'')+' onchange="toggleCl(\''+key+'\',this)"><div><div class="cl-text'+(done?' done':'')+'" id="clt_'+key+'">'+it.content+(it.special?' <span class="special-tag">特殊</span>':'')+'</div>'+(it.note?'<div class="cl-note">'+it.note+'</div>':'')+'</div></div>';
+    });
+    el.insertAdjacentHTML('beforeend','<div class="card">'+html+'</div>');
+  });
+}
+function toggleCl(key,cb){
+  const st=JSON.parse(localStorage.getItem('webcl')||'{}');
+  st[key]=!!cb.checked;localStorage.setItem('webcl',JSON.stringify(st));
+  const t=document.getElementById('clt_'+key);if(t)t.classList.toggle('done',cb.checked);
+}
+function shareList(){if(navigator.share)navigator.share({title:'房产材料清单',text:'我的房产办理材料清单'}).catch(()=>{});else alert('请用微信小程序版分享');}
+// offices
+function renderOffices(){
+  const el=$('oList');el.innerHTML='';
+  S.offices.list.forEach(o=>{
+    const d=document.createElement('div');
+    d.className='o-item';
+    d.innerHTML='<div class="o-name">'+o.name+'</div><div class="o-addr">'+o.address+'</div>';
+    d.onclick=()=>openOfficeModal(o.id);
+    el.appendChild(d);
+  });
+}
+function oFilter(){
+  const kw=document.getElementById('oSearch').value;
+  const el=$('oList');el.innerHTML='';
+  S.offices.list.filter(o=>!kw||(o.name+o.address+o.district).indexOf(kw)!==-1).forEach(o=>{
+    const d=document.createElement('div');
+    d.className='o-item';
+    d.innerHTML='<div class="o-name">'+o.name+'</div><div class="o-addr">'+o.address+'</div>';
+    d.onclick=()=>openOfficeModal(o.id);
+    el.appendChild(d);
+  });
+}
+function openOfficeModal(id){
+  const o=S.offices.list.find(x=>x.id===id);
+  if(!o)return;
+  let html='<div class="o-dname" style="font-size:16px;font-weight:bold">'+o.name+'</div>';
+  html+='<div style="font-size:13px;margin-top:6px">'+o.address+'</div>';
+  html+='<div style="font-size:12px;color:#666;margin-top:6px">🕐 '+o.hours+'</div>';
+  if(o.traffic)html+='<div style="font-size:12px;color:#666;margin-top:4px">🚌 '+o.traffic+'</div>';
+  if(o.business)html+='<div style="font-size:12px;color:#666;margin-top:4px">📋 '+o.business.slice(0,120)+'…</div>';
+  html+='<div class="modal-btns">';
+  if(o.tel)html+='<a href="tel:'+o.tel+'" style="background:#eaf4ec;color:var(--green)">📞 打电话</a>';
+  else html+='<button style="background:#eee">暂无电话</button>';
+  html+='<a href="https://uri.amap.com/search?keyword='+encodeURIComponent(o.name+' '+o.address)+'&city=沈阳" target="_blank" rel="noopener" style="background:var(--green);color:#fff">🚗 导航去</a>';
+  html+='</div>';
+  $('officePanel').innerHTML=html;
+  $('officeModal').classList.add('show');
+}
+document.getElementById('officeModal').onclick=function(e){if(e.target===this)this.classList.remove('show')};
+// tax
+function renderTax(){
+  const d=S.tax;
+  $('taxDisclaimer').textContent=d.disclaimer;
+  let h='';
+  d.items.forEach(it=>{h+='<div class="t-name">'+it.name+'</div><div class="t-detail">'+it.detail+'</div>';});
+  $('taxItems').innerHTML=h;
+  let p='';d.payWays.forEach(w=>{p+='<div class="t-detail">· '+w+'</div>';});
+  $('payWays').innerHTML=p;
+  $('taxFooter').textContent='数据核对 '+d.updatedAt+' · 以办理窗口核定为准';
+}
+// faq
+function renderFaq(){
+  const el=$('faqList');
+  S.faq.list.forEach((f,i)=>{
+    const d=document.createElement('div');
+    d.innerHTML='<div class="f-q" onclick="toggleFaq('+i+')"><span>'+f.q+'</span><span id="faqArrow'+i+'">＋</span></div><div class="f-a" id="faqA'+i+'" style="display:none">'+f.a+'</div>';
+    el.appendChild(d);
+  });
+}
+function toggleFaq(i){
+  const a=document.getElementById('faqA'+i);const ar=document.getElementById('faqArrow'+i);
+  const on=a.style.display==='block';
+  a.style.display=on?'none':'block';ar.textContent=on?'＋':'－';
+}
+renderHome();renderOffices();renderTax();renderFaq();showScreen('sHome');
+
+</script>
+</body>
+</html>
