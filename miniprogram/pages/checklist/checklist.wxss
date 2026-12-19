@@ -1,0 +1,7 @@
+.cl-gtitle { font-size: 30rpx; font-weight: bold; margin: 16rpx 0 8rpx; }
+.cl-item { padding: 14rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.cl-label { display: flex; align-items: flex-start; }
+.cl-cb { flex: none; margin-top: 6rpx; }
+.cl-text { flex: 1; font-size: 26rpx; margin-left: 12rpx; }
+.cl-text.done { text-decoration: line-through; color: #999; }
+.cl-note { font-size: 22rpx; color: #888; margin-left: 52rpx; margin-top: 4rpx; }
