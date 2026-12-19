@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="o-toolbar card">
+    <button class="btn-primary plain" bindtap="nearby">离我最近</button>
+    <input class="o-search" placeholder="搜索机构名称/区" bindinput="onSearch" confirm-type="search" />
+  </view>
+  <scroll-view scroll-y class="o-list">
+    <view class="o-item card" wx:for="{{list}}" wx:key="id" bindtap="openDetail" data-id="{{item.id}}">
+      <view class="o-top">
+        <view class="o-name">{{item.name}}</view>
+        <view class="o-tags"><text class="special-tag" wx:for="{{item.tags}}" wx:key="t">{{item}}</text></view>
+      </view>
+      <view class="o-addr muted">{{item.address}}</view>
+    </view>
+  </scroll-view>
+  <view class="o-detail" wx:if="{{selected}}">
+    <view class="o-mask" bindtap="closeDetail"></view>
+    <view class="o-panel card">
+      <view class="o-dname">{{selected.name}}</view>
+      <view class="o-daddr">{{selected.address}}</view>
+      <view class="muted o-dhours">🕐 {{selected.hours}}</view>
+      <view class="muted o-dtraffic">🚌 {{selected.traffic}}</view>
+      <view class="muted o-dbus" wx:if="{{selected.business}}">📋 {{selected.business}}</view>
+      <view class="o-dbtns">
+        <button class="btn-primary plain" bindtap="callOffice">📞 打电话</button>
+        <button class="btn-primary" bindtap="navOffice">🚗 导航去</button>
+      </view>
+    </view>
+  </view>
+</view>
