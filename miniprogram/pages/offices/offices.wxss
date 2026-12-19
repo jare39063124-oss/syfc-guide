@@ -1,0 +1,15 @@
+.o-toolbar { display: flex; align-items: center; }
+.o-toolbar button { flex: none; margin-right: 16rpx; font-size: 24rpx; padding: 14rpx 20rpx; }
+.o-search { flex: 1; border: 2rpx solid #eee; border-radius: 12rpx; padding: 14rpx 20rpx; font-size: 26rpx; background: #fff; }
+.o-list { height: calc(100vh - 220rpx); }
+.o-top { display: flex; align-items: center; justify-content: space-between; }
+.o-name { font-size: 30rpx; font-weight: bold; }
+.o-addr { font-size: 24rpx; margin-top: 8rpx; }
+.o-detail { position: fixed; inset: 0; z-index: 10; }
+.o-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+.o-panel { position: absolute; left: 32rpx; right: 32rpx; top: 20vh; max-height: 60vh; overflow-y: auto; }
+.o-dname { font-size: 32rpx; font-weight: bold; }
+.o-daddr { font-size: 26rpx; margin-top: 10rpx; }
+.o-dhours, .o-dtraffic, .o-dbus { font-size: 24rpx; margin-top: 8rpx; }
+.o-dbtns { display: flex; margin-top: 24rpx; }
+.o-dbtns button { flex: 1; margin: 0 10rpx; font-size: 26rpx; padding: 16rpx 0; }
