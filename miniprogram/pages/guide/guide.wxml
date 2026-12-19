@@ -1,0 +1,27 @@
+<view class="page guide">
+  <view class="step-header card">
+    <view class="step-progress muted">第{{cur+1}}步 / 共{{steps.length}}步</view>
+    <view class="step-title">{{step.title}}</view>
+    <view class="step-bar"><view class="step-bar-inner" style="width:{{(cur+1)/steps.length*100}}%"></view></view>
+  </view>
+  <scroll-view class="step-content" scroll-y>
+    <view class="card" wx:for="{{items}}" wx:key="index">
+      <view class="item-type type-{{item.type}}">{{item.label}}</view>
+      <view class="item-text">{{item.content}}</view>
+      <view class="item-note muted" wx:if="{{item.note}}">{{item.note}}</view>
+      <view class="item-special" wx:if="{{item.special}}"><text class="special-tag">特殊情况</text></view>
+    </view>
+    <view class="card offices-card" wx:if="{{offices.length>0}}">
+      <view class="item-type type-office">去哪里办</view>
+      <view class="office-chip" wx:for="{{offices}}" wx:key="id" bindtap="openOffice" data-id="{{item.id}}">
+        <view class="oc-name">{{item.name}}</view>
+        <view class="oc-addr muted">{{item.address}}</view>
+        <view class="oc-nav">导航去›</view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="guide-actions">
+    <button class="btn-primary plain" wx:if="{{cur>0}}" bindtap="prevStep">上一步</button>
+    <button class="btn-primary" bindtap="nextStep">{{cur===steps.length-1?'完成，查看待办清单':'下一步'}}</button>
+  </view>
+</view>
