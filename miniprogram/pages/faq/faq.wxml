@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="card"><view class="h-title">常见问题</view></view>
+  <view class="card" wx:for="{{list}}" wx:key="index">
+    <view class="f-q" bindtap="toggle" data-i="{{index}}">
+      <text>{{item.q}}</text>
+      <text class="f-arrow">{{openIndex===index?'−':'＋'}}</text>
+    </view>
+    <view class="f-a muted" wx:if="{{openIndex===index}}">{{item.a}}</view>
+  </view>
+</view>
