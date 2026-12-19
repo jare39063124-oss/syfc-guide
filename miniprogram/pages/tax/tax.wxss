@@ -1,0 +1,3 @@
+.t-name { font-size: 28rpx; font-weight: bold; margin-bottom: 8rpx; }
+.t-detail { font-size: 24rpx; color: #444; line-height: 1.6; }
+.footer-note { text-align: center; padding: 30rpx; }
