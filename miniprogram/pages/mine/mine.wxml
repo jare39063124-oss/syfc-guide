@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card user-card flex-c column" wx:if="{{!logged}}">
+    <view class="u-avatar flex-c">👤</view>
+    <view class="u-name">未登录</view>
+    <button class="btn-primary" bindtap="doLogin">微信一键登录</button>
+  </view>
+  <view class="card user-card flex-c column" wx:else>
+    <image class="u-avatar-img" src="{{avatar}}" mode="aspectFill" wx:if="{{avatar}}" />
+    <view class="u-avatar flex-c" wx:else>👤</view>
+    <view class="u-name">{{nick || '微信用户'}}</view>
+    <view class="muted">openid: {{openid}}</view>
+    <button class="btn-primary plain" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">换个头像</button>
+    <input class="u-nick-input" placeholder="点击输入昵称" bindinput="onNick" value="{{nick}}" />
+  </view>
+  <view class="card">
+    <view class="m-item" bindtap="goTodo">我的待办清单 ›</view>
+    <view class="m-item" bindtap="goFaq">常见问题 ›</view>
+    <view class="m-item" bindtap="clearCache">清除本地缓存</view>
+  </view>
+  <view class="footer-note muted">本工具为办事向导，不构成法律意见；政策以窗口为准</view>
+</view>
