@@ -1,0 +1,16 @@
+/** app.wxss 全局样式 */
+page {
+  background: #f6f6f6;
+  color: #333;
+  font-size: 28rpx;
+}
+.flex-c { display: flex; align-items: center; justify-content: center; }
+.btn-primary {
+  background: #1a7f37; color: #fff; border-radius: 12rpx; padding: 22rpx 0;
+  font-size: 30rpx; text-align: center; margin: 20rpx 32rpx;
+}
+.btn-primary.plain { background: #fff; color: #1a7f37; border: 2rpx solid #1a7f37; }
+.card { background: #fff; border-radius: 16rpx; margin: 20rpx 32rpx; padding: 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05); }
+.special-tag { display: inline-block; background: #fff3e3; color: #c9610f; border: 2rpx solid #f0c78a; border-radius: 8rpx; font-size: 22rpx; padding: 2rpx 12rpx; margin-left: 12rpx; }
+.muted { color: #999; font-size: 24rpx; }
+.text-red { color: #c9610f; }
