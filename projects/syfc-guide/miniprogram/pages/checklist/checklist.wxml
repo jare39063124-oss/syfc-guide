@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <view class="h-title">材料待办清单</view>
+    <view class="muted">可勾选进度，长按条目查看提示；清单可分享给家人</view>
+  </view>
+  <view class="cl-list card" wx:for="{{groups}}" wx:key="gid">
+    <view class="cl-gtitle">{{item.gtitle}}</view>
+    <view class="cl-item" wx:for="{{item.items}}" wx:key="idx">
+      <label class="cl-label" bindtap="toggle" data-g="{{item.gid}}" data-i="{{item.idx}}">
+        <checkbox class="cl-cb" checked="{{item.done}}" catchtap="stopTap" />
+        <text class="cl-text {{item.done?'done':''}}">{{item.content}}</text>
+        <text class="special-tag" wx:if="{{item.special}}">特殊</text>
+      </label>
+      <view class="cl-note muted" wx:if="{{item.note}}">{{item.note}}</view>
+    </view>
+  </view>
+  <view class="cl-actions">
+    <button class="btn-primary" open-type="share">分享清单给家人</button>
+    <button class="btn-primary plain" bindtap="backHome">回首页</button>
+  </view>
+</view>
