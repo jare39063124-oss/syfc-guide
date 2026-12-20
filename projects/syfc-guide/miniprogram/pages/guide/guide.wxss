@@ -1,0 +1,15 @@
+.step-bar { height: 12rpx; background: #eee; border-radius: 6rpx; margin-top: 16rpx; overflow: hidden; }
+.step-bar-inner { height: 100%; background: #1a7f37; width: 0; }
+.step-title { font-size: 32rpx; font-weight: bold; margin-top: 12rpx; }
+.step-content { height: calc(100vh - 330rpx); }
+.item-type { font-size: 24rpx; color: #1a7f37; font-weight: bold; margin-bottom: 8rpx; }
+.item-text { font-size: 26rpx; line-height: 1.6; }
+.item-note { font-size: 22rpx; margin-top: 8rpx; }
+.item-special { margin-top: 8rpx; }
+.offices-card { margin-top: 16rpx; }
+.office-chip { border: 2rpx solid #eaf4ec; border-radius: 12rpx; padding: 16rpx; margin-bottom: 12rpx; background: #fafdfb; }
+.oc-name { font-size: 26rpx; font-weight: bold; }
+.oc-addr { font-size: 22rpx; margin-top: 4rpx; }
+.oc-nav { font-size: 22rpx; color: #1a7f37; margin-top: 8rpx; }
+.guide-actions { display: flex; padding: 20rpx 32rpx; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; }
+.guide-actions button { flex: 1; margin: 0 10rpx; }
