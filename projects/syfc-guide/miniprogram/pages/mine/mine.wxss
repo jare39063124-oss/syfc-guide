@@ -1,0 +1,6 @@
+.user-card { padding: 40rpx 0; }
+.u-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; background: #eaf4ec; color: #1a7f37; font-size: 40rpx; }
+.u-avatar-img { width: 96rpx; height: 96rpx; border-radius: 50%; }
+.u-name { font-size: 30rpx; font-weight: bold; margin-top: 10rpx; }
+.u-nick-input { border: 2rpx solid #eee; border-radius: 12rpx; padding: 12rpx 20rpx; font-size: 26rpx; margin-top: 12rpx; width: 60%; }
+.m-item { padding: 24rpx 8rpx; border-bottom: 1rpx solid #f0f0f0; font-size: 28rpx; }
