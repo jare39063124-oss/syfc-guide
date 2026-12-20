@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="header-card card">
+    <view class="h-title">你办哪种房产事？</view>
+    <view class="muted">选择身份，为你生成办理向导</view>
+  </view>
+  <view class="identity-list">
+    <view class="identity-item card" wx:for="{{identities}}" wx:key="id" bindtap="chooseIdentity" data-id="{{item.id}}">
+      <view class="i-icon flex-c">{{item.icon}}</view>
+      <view class="i-body">
+        <view class="i-name">{{item.name}}</view>
+        <view class="i-desc muted">{{item.desc}}</view>
+      </view>
+      <view class="i-arrow">›</view>
+    </view>
+  </view>
+  <view class="quick-enter">
+    <button class="btn-primary plain" bindtap="goOffices">机构大全（13登记点+公证处）</button>
+  </view>
+</view>
