@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card">
+    <view class="h-title">税费速查</view>
+    <view class="muted">{{disclaimer}}</view>
+  </view>
+  <view class="card" wx:for="{{items}}" wx:key="id">
+    <view class="t-name">{{item.name}}</view>
+    <view class="t-detail">{{item.detail}}</view>
+  </view>
+  <view class="card">
+    <view class="t-name">缴税方式</view>
+    <view class="t-detail" wx:for="{{payWays}}" wx:key="idx">· {{item}}</view>
+  </view>
+  <view class="footer-note muted">数据核对 {{updatedAt}} · 以办理窗口核定为准</view>
+</view>
