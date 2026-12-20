@@ -1,0 +1,3 @@
+.f-q { display: flex; justify-content: space-between; font-size: 26rpx; font-weight: bold; padding: 16rpx 0; }
+.f-arrow { color: #1a7f37; }
+.f-a { font-size: 24rpx; line-height: 1.6; padding-bottom: 16rpx; border-bottom: 1rpx solid #f0f0f0; }
