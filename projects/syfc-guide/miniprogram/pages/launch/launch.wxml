@@ -1,0 +1,8 @@
+<view class="page flex-c column">
+  <view class="logo-box flex-c">🏠</view>
+  <view class="title">沈阳房产办事向导</view>
+  <view class="desc muted">选身份目的 → 出材料清单 → 指路导航 → 教怎么办</view>
+  <button class="btn-primary" bindtap="onLogin">微信一键登录</button>
+  <button class="btn-primary plain" bindtap="goHome">先逛逛（跳过登录）</button>
+  <view class="footer muted">政策以办理窗口最新要求为准 · 本工具不构成法律意见</view>
+</view>
