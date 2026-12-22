@@ -9,6 +9,8 @@
     "pages/offices/offices",
     "pages/tax/tax",
     "pages/tools/tools",
+    "pages/forms/forms",
+    "pages/formfill/formfill",
     "pages/faq/faq",
     "pages/mine/mine",
     "pages/webview/webview"

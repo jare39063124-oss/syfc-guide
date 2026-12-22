@@ -97,6 +97,24 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
 .status{font-size:10px;padding:2px 7px;border-radius:6px;background:#fdecec;color:#c0392b;flex:none;height:18px;line-height:14px}
 .status.open{background:var(--green-bg);color:var(--green)}
 .banner{background:#fff8e6;border:1px solid #f0d79a;color:#8a5a00;border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.45;cursor:pointer}
+/* 在线填表 */
+.f-sec-title{font-size:13px;font-weight:bold;color:var(--green);margin:14px 0 8px;padding-left:8px;border-left:3px solid var(--green)}
+.f-static{font-size:12px;color:#555;background:#f7f7f7;border-radius:8px;padding:9px 10px;line-height:1.55}
+.f-textarea{width:100%;padding:10px;border:2px solid #eee;border-radius:9px;font-size:14px;min-height:70px;font-family:inherit;background:#fff;color:#333}
+.req{color:#c0392b;margin-left:3px}
+.doc{background:#fff;border-radius:10px;margin:10px 12px;padding:18px 16px;box-shadow:0 1px 6px rgba(0,0,0,.08);font-size:12px;color:#222}
+.doc-title{text-align:center;font-size:19px;font-weight:bold;letter-spacing:1px}
+.doc-sub{text-align:center;font-size:14px;margin-top:4px}
+.doc-unit{text-align:right;font-size:11px;color:#666;margin-top:8px}
+.doc-sec{font-size:13px;font-weight:bold;margin:14px 0 6px;padding:5px 8px;background:#f3f7f4;border-left:3px solid var(--green)}
+.doc-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.doc-table td{border:1px solid #bbb;padding:6px 7px;vertical-align:top;line-height:1.5;word-break:break-all}
+.doc-table td.dk{width:36%;background:#fafafa;color:#555}
+.doc-table td.full{background:#fafafa;color:#333;line-height:1.6}
+.doc-blank{display:inline-block;min-width:60px;border-bottom:1px solid #999;height:14px}
+.pp-tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:6px;background:var(--green-bg);color:var(--green);margin-left:6px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font-size:13px;padding:9px 16px;border-radius:8px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80%;text-align:center}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -109,9 +127,12 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
     <div class="h-title">常用工具</div>
     <div class="tool-grid">
       <div class="tool" onclick="startMortgage()"><div class="tool-ico">🏦</div><div class="tool-name">抵押解押</div><div class="tool-desc">还清贷款注销抵押</div></div>
-      <div class="tool" onclick="openCalc()"><div class="tool-ico">🧮</div><div class="tool-name">房贷计算器</div><div class="tool-desc">月供 / 总利息</div></div>
+      <div class="tool" onclick="openCalc()"><div class="tool-ico">🧮</div><div class="tool-name">房贷计算器</div><div class="tool-desc">月供 / 提前还款</div></div>
+      <div class="tool" onclick="showScreen('sForms');renderFormList()"><div class="tool-ico">📝</div><div class="tool-name">在线填表</div><div class="tool-desc">申请书 / 委托书</div></div>
       <div class="tool" onclick="showScreen('sNotice')"><div class="tool-ico">📅</div><div class="tool-name">节假日安排</div><div class="tool-desc">大厅办公时间</div></div>
       <div class="tool" onclick="showScreen('sLpr')"><div class="tool-ico">📈</div><div class="tool-name">LPR 公告</div><div class="tool-desc">最新房贷基准</div></div>
+      <div class="tool" onclick="showScreen('sTax');switchTax('com')"><div class="tool-ico">🏪</div><div class="tool-name">商业类税费</div><div class="tool-desc">商铺写字楼速查</div></div>
+      <div class="tool" onclick="startMortgage()"><div class="tool-ico">📋</div><div class="tool-name">解押流程</div><div class="tool-desc">结清到领证 4 步</div></div>
     </div>
   </div>
 </div>
@@ -173,7 +194,8 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
 <div class="screen" id="sTools">
   <div class="card"><div class="h-title">工具箱</div><div class="muted">买房前后常用的计算、公告与流程</div></div>
   <div class="card">
-    <div class="purpose-item" onclick="openCalc()"><div class="i-icon">🧮</div><div><div class="i-name">房贷计算器</div><div class="i-desc">等额本息/等额本金，月供与总利息</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="showScreen('sForms');renderFormList()"><div class="i-icon">📝</div><div><div class="i-name">在线填表</div><div class="i-desc">抵押登记申请书、询问记录、授权委托书：填写→预览→导出</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="openCalc()"><div class="i-icon">🧮</div><div><div class="i-name">房贷计算器</div><div class="i-desc">等额本息/等额本金，月供、总利息与提前还款试算</div></div><div class="arrow">›</div></div>
     <div class="purpose-item" onclick="showScreen('sLpr')"><div class="i-icon">📈</div><div><div class="i-name">LPR 更新公告</div><div class="i-desc">最新报价、历史调整与房贷影响</div></div><div class="arrow">›</div></div>
     <div class="purpose-item" onclick="showScreen('sNotice')"><div class="i-icon">📅</div><div><div class="i-name">节假日办公安排</div><div class="i-desc">登记大厅放假与值班时间</div></div><div class="arrow">›</div></div>
     <div class="purpose-item" onclick="showScreen('sTax');switchTax('com')"><div class="i-icon">🏪</div><div><div class="i-name">商业类税费</div><div class="i-desc">商铺/写字楼/公寓税费速查</div></div><div class="arrow">›</div></div>
@@ -201,7 +223,16 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
     <div class="btn" onclick="calcLoan()">开始计算</div>
   </div>
   <div class="card" id="calcResult" style="display:none"></div>
-  <div class="footer-note">结果仅供参考，不含税费、保险、评估费；实际利率与月供以银行审批为准</div>
+  <div class="card" id="prepayCard" style="display:none">
+    <div class="h-title">提前还款试算</div>
+    <div class="muted" id="ppBase" style="line-height:1.5"></div>
+    <div class="field" style="margin-top:8px"><label>已还期数（月）</label><input id="ppPaid" type="number" inputmode="numeric" value="12"></div>
+    <div class="field"><label>本次提前还款金额（万元）</label><input id="ppAmount" type="number" inputmode="decimal" value="10"></div>
+    <div class="field"><label>提前还款后选择</label><div class="chips" id="ppModeChips"></div></div>
+    <div class="btn" onclick="calcPrepay()">试算提前还款</div>
+    <div id="ppResult"></div>
+  </div>
+  <div class="footer-note">结果仅供参考，不含税费、保险、评估费；实际利率、月供与提前还款规则以银行审批及合同为准</div>
 </div>
 
 <div class="screen" id="sLpr">
@@ -219,6 +250,35 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
   <div class="footer-note" id="noticeFooter"></div>
 </div>
 
+<div class="screen" id="sForms">
+  <div class="card"><div class="h-title">在线填表</div><div class="muted" id="formsIntro">选择要填写的表单：手机填写 → 自动保存草稿 → 预览 → 打印/存 PDF、导出 HTML 或分享给家人</div></div>
+  <div class="card" id="formList"></div>
+  <div class="footer-note" id="formsSource"></div>
+</div>
+
+<div class="screen" id="sFormFill">
+  <div class="card"><div class="h-title" id="ffTitle"></div><div class="muted" id="ffDesc"></div><div class="muted" id="ffStatus" style="margin-top:6px;color:#1a7f37"></div></div>
+  <div id="formFillBody"></div>
+  <div class="q-actions">
+    <div class="btn plain" onclick="clearForm()">清空</div>
+    <div class="btn" onclick="previewForm()">预览并导出</div>
+  </div>
+</div>
+
+<div class="screen" id="sFormPreview">
+  <div class="doc" id="fpDoc"></div>
+  <div class="footer-note" id="fpFoot"></div>
+  <div class="q-actions" style="flex-wrap:wrap">
+    <div class="btn" onclick="printForm()">🖨 打印 / 存 PDF</div>
+    <div class="btn plain" onclick="exportFormHtml()">⬇ 导出 HTML</div>
+  </div>
+  <div class="q-actions" style="flex-wrap:wrap">
+    <div class="btn plain" onclick="copyFormText()">📋 复制全文</div>
+    <div class="btn plain" onclick="shareForm()">📤 分享</div>
+  </div>
+  <div class="q-actions"><div class="btn plain" onclick="showScreen('sFormFill')">‹ 返回修改</div></div>
+</div>
+
 <div class="screen" id="sFaq">
   <div class="card"><div class="h-title">常见问题</div></div>
   <div class="card" id="faqList"></div>
@@ -232,6 +292,7 @@ header .back{font-size:13px;font-weight:normal;cursor:pointer}
   <a href="#" onclick="showScreen('sFaq');return false" id="navFaq">问答</a>
 </div>
 <div class="modal" id="officeModal"><div class="modal-panel" id="officePanel"></div></div>
+<div class="toast" id="toast"></div>
 <script src="data/data.js"></script>
 <script>
 const S = SYFC;
@@ -239,12 +300,14 @@ const TITLES = {
   sHome:'沈阳房产办事向导', sPurpose:'选择办理事项', sQuestion:'补充几个问题',
   sGuide:'办理向导', sChecklist:'材料待办清单', sOffices:'办理机构',
   sTax:'税费速查', sTools:'工具箱', sCalc:'房贷计算器', sLpr:'LPR 更新公告',
-  sNotice:'节假日办公安排', sFaq:'常见问题'
+  sNotice:'节假日办公安排', sForms:'在线填表', sFormFill:'填写表单', sFormPreview:'表单预览', sFaq:'常见问题'
 };
 const ROOTS = ['sHome','sOffices','sTax','sTools','sFaq'];
 let state = { identity:'', purpose:'', answers:{}, qIdx:0, sel:null, questions:[], guide:{steps:[], cur:0} };
 let taxMode = 'res';
-let calc = { type:'commercial', mode:'equal' };
+let calc = { type:'commercial', mode:'equal', ppMode:'shorten', last:null };
+let formState = { id:'', data:{}, docHtml:'', exportHtml:'', text:'' };
+let toastTimer = null;
 
 function $(id){ return document.getElementById(id); }
 
@@ -261,7 +324,10 @@ function showScreen(id){
 }
 
 function goBack(){
-  if (['sCalc','sLpr','sNotice'].some(function(x){ return $(x).classList.contains('active'); })) showScreen('sTools');
+  if ($('sFormPreview').classList.contains('active')) showScreen('sFormFill');
+  else if ($('sFormFill').classList.contains('active')) { renderFormList(); showScreen('sForms'); }
+  else if ($('sForms').classList.contains('active')) showScreen('sTools');
+  else if (['sCalc','sLpr','sNotice'].some(function(x){ return $(x).classList.contains('active'); })) showScreen('sTools');
   else if ($('sChecklist').classList.contains('active')) showScreen('sGuide');
   else if ($('sGuide').classList.contains('active') || $('sQuestion').classList.contains('active')) showScreen('sPurpose');
   else if ($('sPurpose').classList.contains('active')) showScreen('sHome');
@@ -381,6 +447,14 @@ function renderGuide(){
     });
     html += '</div>';
   }
+  if (state.purpose === 'mortgage_release') {
+    html += '<div class="card"><div class="item-type">📝 在线填表（可预览 / 导出）</div>' +
+      '<div class="t-detail">需要手填的表格可在此直接填写，自动保存草稿；填好后可预览、打印/存 PDF、导出 HTML 或分享。</div>' +
+      '<div class="q-actions" style="padding:0">' +
+      '<div class="btn plain" onclick="openForm(\'mortgage_cancel\')">抵押权注销登记申请书</div>' +
+      '<div class="btn plain" onclick="openForm(\'power_of_attorney\')">授权委托书</div>' +
+      '</div></div>';
+  }
   $('gContent').innerHTML = html;
   $('gPrev').style.display = g.cur > 0 ? 'block' : 'none';
   $('gNext').textContent = g.cur === g.steps.length - 1 ? '完成，查看待办清单' : '下一步';
@@ -493,7 +567,19 @@ function renderTax(){
 function openCalc(){
   showScreen('sCalc');
   syncCalcChips();
+  syncPpChips();
   $('cRate').value = S.loanPresets[calc.type].rate.toFixed(2);
+}
+function syncPpChips(){
+  var el = $('ppModeChips'); if (!el) return;
+  el.innerHTML = '';
+  [{ k:'shorten', n:'缩短期限（月供不变）' }, { k:'reduce', n:'减少月供（期限不变）' }].forEach(function(o){
+    var c = document.createElement('div');
+    c.className = 'chip' + (calc.ppMode === o.k ? ' active' : '');
+    c.textContent = o.n;
+    c.onclick = function(){ calc.ppMode = o.k; syncPpChips(); };
+    el.appendChild(c);
+  });
 }
 function syncCalcChips(){
   var tc = $('typeChips'), mc = $('modeChips');
@@ -520,6 +606,7 @@ function syncCalcChips(){
   $('cTypeHint').textContent = S.loanPresets[calc.type].note;
 }
 function money(x){
+  x = Math.round(Number(x) * 100 + 1e-9) / 100;
   return x.toLocaleString('zh-CN', { minimumFractionDigits:2, maximumFractionDigits:2 });
 }
 function calcLoan(){
@@ -568,7 +655,388 @@ function calcLoan(){
   var box = $('calcResult');
   box.innerHTML = html;
   box.style.display = 'block';
+  calc.last = { loan: loan, n: n, r: r, rate: rate, mode: calc.mode, monthly: calc.mode === 'equal' ? monthly : 0, principal: loan / n };
+  $('prepayCard').style.display = 'block';
+  $('ppResult').innerHTML = '';
+  $('ppPaid').value = Math.min(12, n - 1);
+  $('ppAmount').value = Math.min(10, Math.max(1, Math.round(loan / 10000 * 0.2)));
+  $('ppBase').textContent = '当前贷款 ' + money(loan / 10000) + ' 万元 · ' + n + ' 期 · 年利率 ' + rate.toFixed(2) + '% · ' + (calc.mode === 'equal' ? '等额本息' : '等额本金') + '。可试算部分提前还款，金额填满剩余本金即为提前结清。';
   box.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function fmtTerm(m){
+  m = Math.round(m);
+  var y = Math.floor(m / 12), mm = m % 12;
+  if (y && mm) return y + ' 年 ' + mm + ' 个月（' + m + ' 期）';
+  if (y) return y + ' 年（' + m + ' 期）';
+  return m + ' 期';
+}
+function calcPrepay(){
+  var L = calc.last;
+  if (!L) { alert('请先完成上方月供计算'); return; }
+  var k = parseInt($('ppPaid').value, 10);
+  var amtWan = parseFloat($('ppAmount').value);
+  if (!isFinite(k) || k < 0 || k >= L.n) { alert('已还期数应在 0—' + (L.n - 1) + ' 期之间'); return; }
+  if (!isFinite(amtWan) || amtWan <= 0) { alert('请输入提前还款金额'); return; }
+  var r = L.r, n = L.n, mode = L.mode, monthly = L.monthly, p0 = L.principal;
+  var remMonths = n - k, rem, baseInterest;
+  if (mode === 'equal') {
+    rem = r === 0 ? L.loan * remMonths / n : L.loan * (Math.pow(1 + r, n) - Math.pow(1 + r, k)) / (Math.pow(1 + r, n) - 1);
+    baseInterest = monthly * remMonths - rem;
+  } else {
+    rem = L.loan * remMonths / n;
+    baseInterest = rem * r * (remMonths + 1) / 2;
+  }
+  var amt = amtWan * 10000;
+  var full = amt >= rem - 1;
+  if (full) amt = rem;
+  var newP = full ? 0 : rem - amt;
+  var html = '<div class="kv"><span>已还 ' + k + ' 期后剩余本金</span><b>' + money(rem / 10000) + ' 万元</b></div>';
+  html += '<div class="kv"><span>本次提前还款</span><b>' + money(amt / 10000) + ' 万元</b></div>';
+  html += '<div class="kv"><span>提前还款后剩余本金</span><b>' + money(newP / 10000) + ' 万元</b></div>';
+
+  if (full) {
+    html += '<div class="calc-hero" style="margin-top:10px"><div class="calc-label">提前结清（按剩余本金 ' + money(rem / 10000) + ' 万元结清）</div><div class="calc-big">¥ 0.00 / 月</div></div>';
+    html += '<div class="kv"><span>剩余期限</span><b>0 期（已结清）</b></div>';
+    html += '<div class="kv"><span>节省利息</span><b>' + money(baseInterest / 10000) + ' 万元</b></div>';
+    html += '<div class="muted" style="margin-top:8px">提前结清后请向银行索取贷款结清证明并办理抵押权注销登记（见首页「抵押解押」向导）。</div>';
+    $('ppResult').innerHTML = html;
+    return;
+  }
+
+  var res;
+  if (calc.ppMode === 'shorten') {
+    if (mode === 'equal') {
+      var newN, lastPay;
+      if (r === 0) { newN = Math.ceil(newP / monthly); lastPay = newP - monthly * (newN - 1); }
+      else {
+        newN = Math.ceil(Math.log(monthly / (monthly - newP * r)) / Math.log(1 + r));
+        lastPay = monthly + (newP * Math.pow(1 + r, newN) - monthly * (Math.pow(1 + r, newN) - 1) / r);
+      }
+      if (lastPay <= 0.01 || lastPay > monthly + 1) lastPay = monthly;
+      var interest = monthly * (newN - 1) + lastPay - newP;
+      res = { tag:'缩短期限', heroLabel:'新月供（月供不变）', hero:'¥ ' + money(monthly), rows:[
+        ['新剩余期限', fmtTerm(newN) + '，缩短 ' + (remMonths - newN) + ' 期'],
+        ['末期月供（尾款）', '¥ ' + money(lastPay)],
+        ['剩余利息', money(interest / 10000) + ' 万元'],
+        ['节省利息', money((baseInterest - interest) / 10000) + ' 万元'],
+        ['还款总额（剩余）', money((newP + interest) / 10000) + ' 万元']
+      ]};
+    } else {
+      var newN2 = Math.ceil(newP / p0);
+      var lastPrin = newP - p0 * (newN2 - 1);
+      var interest2 = r * (newN2 * newP - p0 * newN2 * (newN2 - 1) / 2);
+      res = { tag:'缩短期限', heroLabel:'首月月供（每月本金不变）', hero:'¥ ' + money(p0 + newP * r), rows:[
+        ['新剩余期限', fmtTerm(newN2) + '，缩短 ' + (remMonths - newN2) + ' 期'],
+        ['末月月供', '¥ ' + money(lastPrin + lastPrin * r)],
+        ['剩余利息', money(interest2 / 10000) + ' 万元'],
+        ['节省利息', money((baseInterest - interest2) / 10000) + ' 万元'],
+        ['还款总额（剩余）', money((newP + interest2) / 10000) + ' 万元']
+      ]};
+    }
+  } else {
+    if (mode === 'equal') {
+      var m2 = r === 0 ? newP / remMonths : newP * r * Math.pow(1 + r, remMonths) / (Math.pow(1 + r, remMonths) - 1);
+      var interest3 = m2 * remMonths - newP;
+      res = { tag:'减少月供', heroLabel:'新月供', hero:'¥ ' + money(m2), rows:[
+        ['剩余期限', fmtTerm(remMonths) + '（不变）'],
+        ['每月少还', '¥ ' + money(monthly - m2)],
+        ['剩余利息', money(interest3 / 10000) + ' 万元'],
+        ['节省利息', money((baseInterest - interest3) / 10000) + ' 万元'],
+        ['还款总额（剩余）', money((newP + interest3) / 10000) + ' 万元']
+      ]};
+    } else {
+      var pNew = newP / remMonths;
+      var firstPay3 = pNew + newP * r;
+      var lastPay3 = pNew + pNew * r;
+      var oldFirst = p0 + rem * r;
+      var interest4 = newP * r * (remMonths + 1) / 2;
+      res = { tag:'减少月供', heroLabel:'新月供首月', hero:'¥ ' + money(firstPay3), rows:[
+        ['剩余期限', fmtTerm(remMonths) + '（不变）'],
+        ['末月月供', '¥ ' + money(lastPay3)],
+        ['首月少还', '¥ ' + money(oldFirst - firstPay3)],
+        ['剩余利息', money(interest4 / 10000) + ' 万元'],
+        ['节省利息', money((baseInterest - interest4) / 10000) + ' 万元'],
+        ['还款总额（剩余）', money((newP + interest4) / 10000) + ' 万元']
+      ]};
+    }
+  }
+  html += '<div class="calc-hero" style="margin-top:10px"><div class="calc-label">' + res.heroLabel + '<span class="pp-tag" style="background:rgba(255,255,255,.2);color:#fff">' + res.tag + '</span></div><div class="calc-big">' + res.hero + '</div></div>';
+  res.rows.forEach(function(rw){ html += '<div class="kv"><span>' + rw[0] + '</span><b>' + rw[1] + '</b></div>'; });
+  html += '<div class="muted" style="margin-top:8px">不提前还款时剩余利息约 ' + money(baseInterest / 10000) + ' 万元；按年利率 ' + L.rate.toFixed(2) + '% 测算，实际以银行提前还款规则为准（部分银行需预约或收取违约金）。</div>';
+  $('ppResult').innerHTML = html;
+}
+
+/* ---------- 在线填表 ---------- */
+function toast(msg){
+  var t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function formDraftKey(id){ return 'syfc_form_' + id; }
+function loadFormDraft(id){
+  try { return JSON.parse(localStorage.getItem(formDraftKey(id)) || '{}'); } catch(e){ return {}; }
+}
+function todayStr(){
+  var d = new Date();
+  var m = ('0' + (d.getMonth() + 1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
+function renderFormList(){
+  var el = $('formList'); if (!el) return;
+  el.innerHTML = '';
+  S.forms.list.forEach(function(f){
+    var draft = loadFormDraft(f.id);
+    var filled = 0;
+    Object.keys(draft).forEach(function(k){
+      var v = draft[k];
+      if (Array.isArray(v) ? v.length : (v != null && String(v).trim() !== '')) filled++;
+    });
+    var d = document.createElement('div');
+    d.className = 'purpose-item';
+    d.innerHTML = '<div class="i-icon">📝</div><div style="flex:1"><div class="i-name">' + f.name + '</div><div class="i-desc">' + f.desc + '</div>' +
+      (filled ? '<div class="muted" style="color:#1a7f37;margin-top:3px">已保存草稿（' + filled + ' 项）</div>' : '') +
+      '</div><div class="arrow">›</div>';
+    d.onclick = function(){ openForm(f.id); };
+    el.appendChild(d);
+  });
+  $('formsSource').textContent = '数据更新 ' + S.forms.updatedAt + ' · ' + S.forms.source;
+}
+function openForm(id){
+  var f = S.forms.list.find(function(x){ return x.id === id; });
+  if (!f) return;
+  formState.id = id;
+  formState.data = loadFormDraft(id);
+  renderFormFill();
+  showScreen('sFormFill');
+}
+function formCurrent(){ return S.forms.list.find(function(x){ return x.id === formState.id; }); }
+function formFilledCount(){
+  var f = formCurrent(); if (!f) return 0;
+  var c = 0;
+  f.sections.forEach(function(sec){ sec.fields.forEach(function(fd){
+    if (fd.type === 'static') return;
+    var v = formState.data[fd.key];
+    if (Array.isArray(v) ? v.length : (v != null && String(v).trim() !== '')) c++;
+  }); });
+  return c;
+}
+function saveFormDraft(){
+  try { localStorage.setItem(formDraftKey(formState.id), JSON.stringify(formState.data)); } catch(e){}
+}
+function renderFormFill(){
+  var f = formCurrent(); if (!f) return;
+  $('ffTitle').textContent = f.name;
+  $('ffDesc').textContent = f.desc;
+  var html = '';
+  f.sections.forEach(function(sec){
+    html += '<div class="card"><div class="f-sec-title" style="margin-top:0">' + sec.title + '</div>';
+    sec.fields.forEach(function(fd){
+      var val = formState.data[fd.key];
+      if (fd.type === 'static') {
+        html += '<div class="field"><div class="f-static">' + fd.text + '</div></div>';
+        return;
+      }
+      html += '<div class="field"><label>' + fd.label + (fd.required ? '<span class="req">*</span>' : '') + '</label>';
+      if (fd.type === 'select') {
+        html += '<select data-fk="' + fd.key + '" onchange="onFormChange(this)"><option value="">请选择</option>';
+        fd.options.forEach(function(o){
+          html += '<option value="' + escapeAttr(o) + '"' + (val === o ? ' selected' : '') + '>' + o + '</option>';
+        });
+        html += '</select>';
+      } else if (fd.type === 'textarea') {
+        html += '<textarea class="f-textarea" data-fk="' + fd.key + '" oninput="onFormChange(this)" placeholder="' + escapeAttr(fd.placeholder || '') + '">' + escapeHtml(val || '') + '</textarea>';
+      } else if (fd.type === 'checks') {
+        var arr = Array.isArray(val) ? val : [];
+        html += '<div class="chips" data-fk="' + fd.key + '">';
+        fd.options.forEach(function(o){
+          html += '<div class="chip' + (arr.indexOf(o) !== -1 ? ' active' : '') + '" data-fk="' + fd.key + '" data-opt="' + escapeAttr(o) + '" onclick="toggleFormCheck(this)">' + o + '</div>';
+        });
+        html += '</div>';
+      } else if (fd.type === 'date') {
+        var dv = val || (fd.today ? todayStr() : '');
+        if (!val && fd.today) formState.data[fd.key] = dv;
+        html += '<input type="date" data-fk="' + fd.key + '" value="' + dv + '" onchange="onFormChange(this)">';
+      } else {
+        html += '<input type="text" data-fk="' + fd.key + '" value="' + escapeAttr(val || '') + '" placeholder="' + escapeAttr(fd.placeholder || '') + '" oninput="onFormChange(this)">';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  $('formFillBody').innerHTML = html;
+  $('ffStatus').textContent = '草稿自动保存 · 已填 ' + formFilledCount() + ' 项';
+}
+function onFormChange(el){
+  formState.data[el.getAttribute('data-fk')] = el.value;
+  saveFormDraft();
+  $('ffStatus').textContent = '草稿自动保存 · 已填 ' + formFilledCount() + ' 项';
+}
+function toggleFormCheck(el){
+  var k = el.getAttribute('data-fk'), o = el.getAttribute('data-opt');
+  var arr = Array.isArray(formState.data[k]) ? formState.data[k].slice() : [];
+  var i = arr.indexOf(o);
+  if (i === -1) arr.push(o); else arr.splice(i, 1);
+  formState.data[k] = arr;
+  el.classList.toggle('active');
+  saveFormDraft();
+  $('ffStatus').textContent = '草稿自动保存 · 已填 ' + formFilledCount() + ' 项';
+}
+function previewForm(){
+  var f = formCurrent(); if (!f) return;
+  var miss = [];
+  f.sections.forEach(function(sec){ sec.fields.forEach(function(fd){
+    if (!fd.required || fd.type === 'static') return;
+    var v = formState.data[fd.key];
+    var empty = Array.isArray(v) ? !v.length : (v == null || String(v).trim() === '');
+    if (empty) miss.push(fd.label);
+  }); });
+  if (miss.length) { alert('还有必填项未填写：\n' + miss.join('、')); return; }
+  saveFormDraft();
+  renderFormPreview();
+  showScreen('sFormPreview');
+}
+function fieldDisplay(fd){
+  if (fd.type === 'static') return fd.text;
+  var v = formState.data[fd.key];
+  if (Array.isArray(v)) return v.join('、');
+  return v == null ? '' : String(v).trim();
+}
+function buildFormDoc(f){
+  var h = '';
+  h += '<div class="doc-title">' + f.docTitle + '</div>';
+  if (f.docSub) h += '<div class="doc-sub">' + f.docSub + '</div>';
+  if (f.unit) h += '<div class="doc-unit">' + f.unit + '</div>';
+  f.sections.forEach(function(sec){
+    h += '<div class="doc-sec">' + sec.title + '</div><table class="doc-table">';
+    sec.fields.forEach(function(fd){
+      var v = fieldDisplay(fd);
+      if (fd.type === 'static') h += '<tr><td class="full" colspan="2">' + v + '</td></tr>';
+      else if (v === '') h += '<tr><td class="dk">' + fd.label + '</td><td><span class="doc-blank"></span></td></tr>';
+      else h += '<tr><td class="dk">' + fd.label + '</td><td>' + escapeHtml(v) + '</td></tr>';
+    });
+    h += '</table>';
+  });
+  return h;
+}
+function buildFormText(f){
+  var lines = [f.docTitle + (f.docSub || ''), ''];
+  f.sections.forEach(function(sec){
+    lines.push('【' + sec.title + '】');
+    sec.fields.forEach(function(fd){
+      var v = fieldDisplay(fd);
+      if (fd.type === 'static') lines.push(v);
+      else lines.push(fd.label + '：' + (v === '' ? '____________' : v));
+    });
+    lines.push('');
+  });
+  lines.push('（本表由“沈阳房产办事向导”生成，正式办理请以登记大厅最新表格及窗口要求为准）');
+  return lines.join('\n');
+}
+function buildFormExportHtml(f){
+  var css = 'body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#222;margin:0;background:#f2f2f2}' +
+    '.doc{background:#fff;max-width:760px;margin:16px auto;padding:28px 30px;box-shadow:0 1px 8px rgba(0,0,0,.1)}' +
+    '.doc-title{text-align:center;font-size:22px;font-weight:bold;letter-spacing:1px}' +
+    '.doc-sub{text-align:center;font-size:15px;margin-top:4px}' +
+    '.doc-unit{text-align:right;font-size:12px;color:#666;margin-top:8px}' +
+    '.doc-sec{font-size:14px;font-weight:bold;margin:16px 0 6px;padding:5px 8px;background:#f3f7f4;border-left:3px solid #1a7f37}' +
+    '.doc-table{width:100%;border-collapse:collapse;table-layout:fixed}' +
+    '.doc-table td{border:1px solid #999;padding:7px 8px;vertical-align:top;line-height:1.55;word-break:break-all;font-size:13px}' +
+    '.doc-table td.dk{width:36%;background:#fafafa;color:#555}' +
+    '.doc-table td.full{background:#fafafa}' +
+    '.doc-blank{display:inline-block;min-width:70px;border-bottom:1px solid #999;height:14px}' +
+    '.doc-foot{margin-top:14px;font-size:11px;color:#888;line-height:1.5}' +
+    '@media print{body{background:#fff}.doc{box-shadow:none;margin:0;max-width:none;padding:0}}';
+  return '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + f.name + '</title><style>' + css + '</style></head><body><div class="doc">' + buildFormDoc(f) +
+    '<div class="doc-foot">本表依据自然资源部《不动产登记操作规范（试行）》附录A统一格式整理，由“沈阳房产办事向导”生成于 ' + todayStr() + '。正式办理请以沈阳各不动产登记大厅提供的最新表格及窗口要求为准。</div></div></body></html>';
+}
+function renderFormPreview(){
+  var f = formCurrent(); if (!f) return;
+  formState.docHtml = buildFormDoc(f);
+  formState.exportHtml = buildFormExportHtml(f);
+  formState.text = buildFormText(f);
+  $('fpDoc').innerHTML = formState.docHtml;
+  $('fpFoot').textContent = '生成日期 ' + todayStr() + ' · 正式办理以登记大厅最新表格及窗口要求为准';
+}
+function b64utf8(str){
+  var bytes = new TextEncoder().encode(str);
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function formFileName(ext){
+  var f = formCurrent();
+  return (f ? f.short : 'form') + '_' + todayStr().replace(/-/g, '') + '.' + ext;
+}
+function printForm(){
+  var f = formCurrent(); if (!f) return;
+  var html = formState.exportHtml || buildFormExportHtml(f);
+  if (window.SyfcNative && SyfcNative.printHtml) { SyfcNative.printHtml(html); return; }
+  var old = document.getElementById('printFrame');
+  if (old) old.parentNode.removeChild(old);
+  var fr = document.createElement('iframe');
+  fr.id = 'printFrame';
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(fr);
+  var doc = fr.contentWindow.document;
+  doc.open(); doc.write(html); doc.close();
+  setTimeout(function(){
+    try { fr.contentWindow.focus(); fr.contentWindow.print(); }
+    catch(e){ alert('当前环境不支持直接打印，请使用“导出 HTML”后在浏览器中打开打印'); }
+  }, 300);
+}
+function exportFormHtml(){
+  var f = formCurrent(); if (!f) return;
+  var html = formState.exportHtml || buildFormExportHtml(f);
+  var name = formFileName('html');
+  if (window.SyfcNative && SyfcNative.saveFile) {
+    try { SyfcNative.saveFile(name, 'text/html', b64utf8(html)); toast('已导出到手机「下载」目录：' + name); return; }
+    catch(e){}
+  }
+  try {
+    var blob = new Blob([html], { type:'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+    toast('已导出：' + name);
+  } catch(e) {
+    copyTextFallback(html);
+    toast('当前环境不支持下载，已复制 HTML 源码');
+  }
+}
+function copyTextFallback(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('已复制表单全文'); } catch(e){ alert('复制失败，请长按选择文本'); }
+  document.body.removeChild(ta);
+}
+function copyFormText(){
+  var text = formState.text || '';
+  if (window.SyfcNative && SyfcNative.copyText) { SyfcNative.copyText(text); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast('已复制表单全文'); }, function(){ copyTextFallback(text); });
+  } else copyTextFallback(text);
+}
+function shareForm(){
+  var f = formCurrent(); if (!f) return;
+  var text = formState.text || '';
+  if (window.SyfcNative && SyfcNative.shareText) { SyfcNative.shareText(f.name, text); return; }
+  if (navigator.share) { navigator.share({ title: f.name, text: text }).catch(function(){}); return; }
+  copyTextFallback(text);
+}
+function clearForm(){
+  if (!confirm('确定清空当前表单的已填内容和草稿吗？')) return;
+  formState.data = {};
+  renderFormFill();
+  try { localStorage.removeItem(formDraftKey(formState.id)); } catch(e){}
+  $('ffStatus').textContent = '草稿自动保存 · 已填 0 项';
+  toast('已清空');
 }
 
 /* ---------- LPR ---------- */
@@ -640,6 +1108,7 @@ renderOffices();
 renderTax();
 renderLpr();
 renderNotice();
+renderFormList();
 renderFaq();
 showScreen('sHome');
 </script>

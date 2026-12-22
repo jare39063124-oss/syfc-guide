@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="card" wx:if="{{form}}">
+    <view class="h-title">{{form.name}}</view>
+    <view class="muted">{{form.desc}}</view>
+    <view class="status" wx:if="{{mode === 'fill'}}">草稿自动保存 · 已填 {{filled}} 项</view>
+  </view>
+
+  <!-- 填写 -->
+  <block wx:if="{{mode === 'fill'}}">
+    <view class="card" wx:for="{{view}}" wx:for-item="sec" wx:key="title">
+      <view class="f-sec-title">{{sec.title}}</view>
+      <view class="field" wx:for="{{sec.fields}}" wx:for-item="fd" wx:key="key">
+        <block wx:if="{{fd.type === 'static'}}">
+          <view class="f-static">{{fd.text}}</view>
+        </block>
+        <block wx:elif="{{fd.type === 'select'}}">
+          <view class="f-label">{{fd.label}}<text class="req" wx:if="{{fd.required}}">*</text></view>
+          <picker mode="selector" range="{{fd.options}}" value="{{fd.index}}" data-key="{{fd.key}}" bindchange="onSelect">
+            <view class="f-input picker {{fd.value ? '' : 'placeholder'}}">{{fd.value || '请选择'}} ▾</view>
+          </picker>
+        </block>
+        <block wx:elif="{{fd.type === 'date'}}">
+          <view class="f-label">{{fd.label}}<text class="req" wx:if="{{fd.required}}">*</text></view>
+          <picker mode="date" value="{{fd.value}}" data-key="{{fd.key}}" bindchange="onDate">
+            <view class="f-input picker">{{fd.value || '请选择日期'}} ▾</view>
+          </picker>
+        </block>
+        <block wx:elif="{{fd.type === 'checks'}}">
+          <view class="f-label">{{fd.label}}<text class="req" wx:if="{{fd.required}}">*</text></view>
+          <view class="chips">
+            <view class="chip {{o.active ? 'active' : ''}}" wx:for="{{fd.options}}" wx:for-item="o" wx:key="label" data-key="{{fd.key}}" data-opt="{{o.label}}" bindtap="onCheck">{{o.label}}</view>
+          </view>
+        </block>
+        <block wx:elif="{{fd.type === 'textarea'}}">
+          <view class="f-label">{{fd.label}}<text class="req" wx:if="{{fd.required}}">*</text></view>
+          <textarea class="f-textarea" value="{{fd.value}}" placeholder="{{fd.placeholder}}" data-key="{{fd.key}}" bindinput="onInput" auto-height />
+        </block>
+        <block wx:else>
+          <view class="f-label">{{fd.label}}<text class="req" wx:if="{{fd.required}}">*</text></view>
+          <input class="f-input" value="{{fd.value}}" placeholder="{{fd.placeholder}}" data-key="{{fd.key}}" bindinput="onInput" />
+        </block>
+      </view>
+    </view>
+
+    <view class="actions">
+      <view class="act plain" bindtap="clearForm">清空</view>
+      <view class="act primary" bindtap="preview">预览</view>
+    </view>
+  </block>
+
+  <!-- 预览 -->
+  <block wx:if="{{mode === 'preview'}}">
+    <view class="doc">
+      <view class="doc-title">{{form.docTitle}}</view>
+      <view class="doc-sub" wx:if="{{form.docSub}}">{{form.docSub}}</view>
+      <view class="doc-unit" wx:if="{{form.unit}}">{{form.unit}}</view>
+      <block wx:for="{{preview}}" wx:for-item="sec" wx:key="title">
+        <view class="doc-sec">{{sec.title}}</view>
+        <view class="doc-table">
+          <view class="doc-row {{r.full ? 'full' : ''}}" wx:for="{{sec.rows}}" wx:for-item="r" wx:key="label">
+            <view class="doc-k" wx:if="{{!r.full}}">{{r.label}}</view>
+            <view class="doc-v {{r.value ? '' : 'blank'}}">{{r.value || '　　　　　　'}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+    <view class="footer-note muted">正式办理以登记大厅最新表格及窗口要求为准</view>
+
+    <view class="actions">
+      <view class="act plain" bindtap="backEdit">‹ 返回修改</view>
+      <view class="act primary" bindtap="copyText">复制全文</view>
+    </view>
+    <view class="actions">
+      <view class="act plain" bindtap="copyHtml">复制 HTML 源码</view>
+      <button class="act primary share-btn" open-type="share">分享给家人</button>
+    </view>
+  </block>
+
+  <view class="footer-note muted" wx:if="{{form}}">依据：{{form.desc}}</view>
+</view>

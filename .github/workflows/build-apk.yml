@@ -15,15 +15,14 @@ jobs:
       - name: 编译 Java
         run: |
           mkdir -p build/classes build/dex
-          javac -source 8 -target 8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" \
+          javac -encoding UTF-8 -source 8 -target 8 -cp "$ANDROID_HOME/platforms/android-34/android.jar" \
             -d build/classes \
             android-demo/app/src/main/java/com/example/syfcguide/MainActivity.java
       - name: D8 dex
         run: |
           "$ANDROID_HOME/build-tools/34.0.0/d8" --lib "$ANDROID_HOME/platforms/android-34/android.jar" \
             --output build/dex \
-            build/classes/com/example/syfcguide/MainActivity.class \
-            'build/classes/com/example/syfcguide/MainActivity$1.class'
+            build/classes/com/example/syfcguide/*.class
       - name: AAPT2 link
         run: |
           "$ANDROID_HOME/build-tools/34.0.0/aapt2" link -o build/demo-unsigned.apk \

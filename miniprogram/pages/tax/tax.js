@@ -5,6 +5,13 @@ Page({
   onLoad() {
     this.load('res');
   },
+  onShow() {
+    const m = wx.getStorageSync('tax_mode');
+    if (m === 'com' || m === 'res') {
+      wx.removeStorageSync('tax_mode');
+      this.load(m);
+    }
+  },
   switchMode(e) {
     this.load(e.currentTarget.dataset.mode);
   },

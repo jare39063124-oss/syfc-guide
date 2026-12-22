@@ -1,4 +1,14 @@
 <view class="page">
+  <view class="card" bindtap="goForms">
+    <view class="purpose-item" style="padding: 0; border: 0;">
+      <view class="i-icon">📝</view>
+      <view class="i-body">
+        <view class="i-name">在线填表</view>
+        <view class="i-desc">抵押登记申请书、询问记录、授权委托书：填写→预览→复制/分享</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </view>
   <view class="card seg">
     <view class="seg-item {{tab === 'calc' ? 'active' : ''}}" data-tab="calc" bindtap="switchTab">计算器</view>
     <view class="seg-item {{tab === 'lpr' ? 'active' : ''}}" data-tab="lpr" bindtap="switchTab">LPR</view>
@@ -50,7 +60,30 @@
       <view class="kv"><text>利息占还款额</text><text class="kv-b">{{result.ratioText}}</text></view>
       <view class="muted" style="margin-top: 12rpx;">{{result.note}}</view>
     </view>
-    <view class="footer-note muted">结果仅供参考，不含税费、保险、评估费；实际利率与月供以银行审批为准</view>
+
+    <view class="card" wx:if="{{result}}">
+      <view class="t-name">提前还款试算</view>
+      <view class="muted" style="margin-bottom: 10rpx;">已还期数后剩余本金 = 提前还款金额时视为提前结清</view>
+      <view class="f-label">已还期数（月）</view>
+      <input class="f-input" type="number" value="{{ppPaid}}" data-f="ppPaid" bindinput="onPpInput" />
+      <view class="f-label">本次提前还款金额（万元）</view>
+      <input class="f-input" type="digit" value="{{ppAmount}}" data-f="ppAmount" bindinput="onPpInput" />
+      <view class="f-label">提前还款后选择</view>
+      <view class="chips">
+        <view class="chip {{ppMode === 'shorten' ? 'active' : ''}}" data-m="shorten" bindtap="setPpMode">缩短期限（月供不变）</view>
+        <view class="chip {{ppMode === 'reduce' ? 'active' : ''}}" data-m="reduce" bindtap="setPpMode">减少月供（期限不变）</view>
+      </view>
+      <view class="btn-calc" bindtap="calcPrepay">试算提前还款</view>
+      <block wx:if="{{ppResult}}">
+        <view class="calc-hero" style="margin-top: 24rpx;">
+          <view class="calc-label">{{ppResult.heroLabel}}（{{ppResult.tag}}）</view>
+          <view class="calc-big">{{ppResult.hero}}</view>
+        </view>
+        <view class="kv" wx:for="{{ppResult.rows}}" wx:key="k"><text>{{item.k}}</text><text class="kv-b">{{item.v}}</text></view>
+        <view class="muted" style="margin-top: 12rpx;">{{ppResult.note}}</view>
+      </block>
+    </view>
+    <view class="footer-note muted">结果仅供参考，不含税费、保险、评估费；实际利率、月供与提前还款规则以银行审批及合同为准</view>
   </block>
 
   <block wx:if="{{tab === 'lpr'}}">

@@ -23,5 +23,12 @@ Page({
   },
   goTools() {
     wx.switchTab({ url: '/pages/tools/tools' });
+  },
+  goForms() {
+    wx.navigateTo({ url: '/pages/forms/forms' });
+  },
+  goTaxCom() {
+    wx.setStorageSync('tax_mode', 'com');
+    wx.switchTab({ url: '/pages/tax/tax' });
   }
 });

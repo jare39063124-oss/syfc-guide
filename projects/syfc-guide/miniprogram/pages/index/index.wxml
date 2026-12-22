@@ -22,6 +22,10 @@
       <view class="qt-ico">🧮</view>
       <view class="qt-name">房贷计算器</view>
     </view>
+    <view class="quick-tool card" bindtap="goForms">
+      <view class="qt-ico">📝</view>
+      <view class="qt-name">在线填表</view>
+    </view>
     <view class="quick-tool card" bindtap="goTools">
       <view class="qt-ico">📈</view>
       <view class="qt-name">LPR公告</view>
@@ -29,6 +33,10 @@
     <view class="quick-tool card" bindtap="goTools">
       <view class="qt-ico">📅</view>
       <view class="qt-name">节假日安排</view>
+    </view>
+    <view class="quick-tool card" bindtap="goTaxCom">
+      <view class="qt-ico">🏪</view>
+      <view class="qt-name">商业税费</view>
     </view>
   </view>
   <view class="quick-enter">
