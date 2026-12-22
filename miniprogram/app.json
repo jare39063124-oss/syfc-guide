@@ -8,6 +8,7 @@
     "pages/checklist/checklist",
     "pages/offices/offices",
     "pages/tax/tax",
+    "pages/tools/tools",
     "pages/faq/faq",
     "pages/mine/mine",
     "pages/webview/webview"
@@ -35,6 +36,10 @@
       {
         "pagePath": "pages/tax/tax",
         "text": "税费"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "工具"
       },
       {
         "pagePath": "pages/mine/mine",

@@ -17,5 +17,11 @@ Page({
   },
   goOffices() {
     wx.switchTab({ url: '/pages/offices/offices' });
+  },
+  goMortgage() {
+    wx.navigateTo({ url: '/pages/purpose/purpose?identity=mortgage' });
+  },
+  goTools() {
+    wx.switchTab({ url: '/pages/tools/tools' });
   }
 });

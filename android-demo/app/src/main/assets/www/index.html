@@ -5,36 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>沈阳房产办事向导</title>
 <style>
+:root{--green:#1a7f37;--green-bg:#eaf4ec;--orange:#c9610f}
+*{box-sizing:border-box}
 body{font-family:sans-serif;background:#f6f6f6;color:#333;font-size:15px;margin:0;padding-bottom:110px}
 .card{background:#fff;border-radius:12px;margin:10px 12px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-.btn{display:block;background:#1a7f37;color:#fff;border-radius:10px;padding:12px 0;text-align:center;margin:8px 12px;text-decoration:none;font-size:15px}
-.btn.plain{background:#fff;color:#1a7f37;border:2px solid #1a7f37}
+.btn{display:block;background:var(--green);color:#fff;border-radius:10px;padding:12px 0;text-align:center;margin:8px 12px;text-decoration:none;font-size:15px;cursor:pointer}
+.btn.plain{background:#fff;color:var(--green);border:2px solid var(--green)}
 .h-title{font-size:17px;font-weight:bold;margin-bottom:5px}
 .muted{color:#999;font-size:12px}
-.special-tag{display:inline-block;background:#fff3e3;color:#c9610f;border:1px solid #f0c78a;border-radius:6px;font-size:11px;padding:1px 7px;margin-left:7px}
+.special-tag{display:inline-block;background:#fff3e3;color:var(--orange);border:1px solid #f0c78a;border-radius:6px;font-size:11px;padding:1px 7px;margin-left:7px}
 .screen{display:none}
 .screen.active{display:block}
 .identity-item,.purpose-item{display:flex;align-items:center;padding:11px 3px;border-bottom:1px solid #f0f0f0;cursor:pointer}
-.i-icon{width:42px;height:42px;border-radius:11px;background:#eaf4ec;color:#1a7f37;display:flex;align-items:center;justify-content:center;font-size:20px;margin-right:11px;flex:none}
+.i-icon{width:42px;height:42px;border-radius:11px;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:21px;margin-right:11px;flex:none}
 .i-name{font-size:15px;font-weight:bold}
 .i-desc{font-size:12px;color:#999;margin-top:3px}
 .arrow{margin-left:auto;color:#ccc;font-size:17px;padding-left:9px}
 .q-title{font-size:16px;font-weight:bold;margin-bottom:12px}
 .q-option{display:flex;align-items:center;padding:11px 11px;border:2px solid #eee;border-radius:9px;margin-bottom:9px;cursor:pointer}
-.q-option.active{border-color:#1a7f37;background:#eaf4ec;color:#1a7f37}
+.q-option.active{border-color:var(--green);background:var(--green-bg);color:var(--green)}
 .q-dot{width:15px;height:15px;border-radius:50%;border:2px solid #ccc;margin-right:9px;flex:none}
+.q-option.active .q-dot{border-color:var(--green);background:var(--green)}
 .q-actions{display:flex;padding:8px 12px;gap:9px}
 .q-actions .btn{flex:1;margin:0}
 .step-bar{height:9px;background:#eee;border-radius:5px;margin-top:9px;overflow:hidden}
-.step-bar-inner{height:100%;background:#1a7f37}
+.step-bar-inner{height:100%;background:var(--green)}
 .step-title{font-size:16px;font-weight:bold;margin-top:7px}
-.item-type{font-size:12px;color:#1a7f37;font-weight:bold;margin-bottom:5px}
+.item-type{font-size:12px;color:var(--green);font-weight:bold;margin-bottom:5px}
 .item-text{font-size:13px;line-height:1.5}
 .item-note{font-size:11px;color:#777;margin-top:5px}
-.office-chip{border:2px solid #eaf4ec;border-radius:9px;padding:11px;margin-bottom:9px;background:#fafdfb;cursor:pointer}
+.office-chip{border:2px solid var(--green-bg);border-radius:9px;padding:11px;margin-bottom:9px;background:#fafdfb;cursor:pointer}
 .oc-name{font-size:13px;font-weight:bold}
 .oc-addr{font-size:11px;color:#666;margin-top:3px}
-.oc-nav{font-size:11px;color:#1a7f37;margin-top:5px}
+.oc-nav{font-size:11px;color:var(--green);margin-top:5px}
 .cl-gtitle{font-size:14px;font-weight:bold;margin:10px 0 5px}
 .cl-item{padding:9px 0;border-bottom:1px solid #f0f0f0;display:flex;gap:8px}
 .cl-text{font-size:12px;flex:1}
@@ -54,271 +57,591 @@ body{font-family:sans-serif;background:#f6f6f6;color:#333;font-size:15px;margin:
 .f-a{font-size:12px;line-height:1.45;padding-bottom:9px;border-bottom:1px solid #f0f0f0}
 .nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #eee;z-index:10}
 .nav a{flex:1;text-align:center;padding:9px 0;font-size:11px;color:#999;text-decoration:none}
-.nav a.active{color:#1a7f37;font-weight:bold}
-header{padding:13px 14px;background:#1a7f37;color:#fff;font-size:16px;font-weight:bold;display:flex;justify-content:space-between}
+.nav a.active{color:var(--green);font-weight:bold}
+header{padding:13px 14px;background:var(--green);color:#fff;font-size:16px;font-weight:bold;display:flex;justify-content:space-between;position:sticky;top:0;z-index:15}
 header .back{font-size:13px;font-weight:normal;cursor:pointer}
 .footer-note{text-align:center;padding:16px;font-size:10px;color:#999}
+/* 工具 */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.tool{background:#fafdfb;border:2px solid var(--green-bg);border-radius:10px;padding:11px;cursor:pointer}
+.tool-ico{font-size:22px}
+.tool-name{font-size:13px;font-weight:bold;margin-top:5px}
+.tool-desc{font-size:10px;color:#999;margin-top:2px}
+/* 分段 */
+.seg{display:flex;background:#f0f0f0;border-radius:9px;padding:3px}
+.seg-item{flex:1;text-align:center;padding:8px 0;font-size:13px;border-radius:7px;cursor:pointer;color:#666}
+.seg-item.active{background:#fff;color:var(--green);font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+/* 表单 */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;color:#666;margin-bottom:5px}
+.field input,.field select{width:100%;padding:10px;border:2px solid #eee;border-radius:9px;font-size:14px;background:#fff;color:#333}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border:2px solid #eee;border-radius:20px;font-size:12px;cursor:pointer}
+.chip.active{border-color:var(--green);background:var(--green-bg);color:var(--green);font-weight:bold}
+.calc-hero{background:var(--green);color:#fff;border-radius:10px;padding:14px;margin-bottom:11px}
+.calc-label{font-size:11px;opacity:.85}
+.calc-big{font-size:26px;font-weight:bold;margin-top:4px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid #f3f3f3}
+.kv b{color:var(--green)}
+/* LPR */
+.lpr-big{font-size:34px;font-weight:bold;color:var(--green);line-height:1.1}
+.lpr-big span{font-size:12px;color:#999;font-weight:normal;margin-left:6px}
+.lpr-row{font-size:13px;margin-top:7px}
+.lpr-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.lpr-table th,.lpr-table td{padding:7px 4px;border-bottom:1px solid #f0f0f0;text-align:left}
+.lpr-table th{color:#999;font-weight:normal}
+.lpr-table td b{color:var(--green)}
+.notice-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+.notice-row .nr-name{font-weight:bold;flex:none;width:56px}
+.notice-row .nr-period{flex:1;color:#555}
+.status{font-size:10px;padding:2px 7px;border-radius:6px;background:#fdecec;color:#c0392b;flex:none;height:18px;line-height:14px}
+.status.open{background:var(--green-bg);color:var(--green)}
+.banner{background:#fff8e6;border:1px solid #f0d79a;color:#8a5a00;border-radius:9px;padding:9px 11px;font-size:12px;line-height:1.45;cursor:pointer}
 </style>
 </head>
 <body>
 <header><span id="hdTitle">沈阳房产办事向导</span><span class="back" id="hdBack" onclick="goBack()" style="display:none">‹ 返回</span></header>
+
 <div class="screen active" id="sHome">
- <div class="card"><div class="h-title">你办哪种房产事？</div><div class="muted">选择身份，为你生成办理向导</div></div>
- <div class="card" id="identityList"></div>
+  <div class="card"><div class="h-title">你办哪种房产事？</div><div class="muted">选身份 → 答几道题 → 生成材料清单、办理地点和流程</div></div>
+  <div class="card" id="identityList"></div>
+  <div class="card">
+    <div class="h-title">常用工具</div>
+    <div class="tool-grid">
+      <div class="tool" onclick="startMortgage()"><div class="tool-ico">🏦</div><div class="tool-name">抵押解押</div><div class="tool-desc">还清贷款注销抵押</div></div>
+      <div class="tool" onclick="openCalc()"><div class="tool-ico">🧮</div><div class="tool-name">房贷计算器</div><div class="tool-desc">月供 / 总利息</div></div>
+      <div class="tool" onclick="showScreen('sNotice')"><div class="tool-ico">📅</div><div class="tool-name">节假日安排</div><div class="tool-desc">大厅办公时间</div></div>
+      <div class="tool" onclick="showScreen('sLpr')"><div class="tool-ico">📈</div><div class="tool-name">LPR 公告</div><div class="tool-desc">最新房贷基准</div></div>
+    </div>
+  </div>
 </div>
+
 <div class="screen" id="sPurpose">
- <div class="card"><div class="h-title" id="purposeIdentity"></div><div class="muted">请选择你要办的具体事项</div></div>
- <div class="card" id="purposeList"></div>
+  <div class="card"><div class="h-title" id="purposeIdentity"></div><div class="muted">请选择你要办的具体事项</div></div>
+  <div class="card" id="purposeList"></div>
 </div>
+
 <div class="screen" id="sQuestion">
- <div class="muted" style="text-align:center;padding:8px" id="qProgress"></div>
- <div class="card"><div class="q-title" id="qTitle"></div><div id="qOptions"></div></div>
- <div class="q-actions">
-  <div class="btn plain" id="qPrev" onclick="qPrev()" style="display:none">上一步</div>
-  <div class="btn" id="qNext" onclick="qNext()">下一步</div>
- </div>
+  <div class="muted" style="text-align:center;padding:8px" id="qProgress"></div>
+  <div class="card"><div class="q-title" id="qTitle"></div><div id="qOptions"></div></div>
+  <div class="q-actions">
+    <div class="btn plain" id="qPrev" onclick="qPrev()" style="display:none">上一步</div>
+    <div class="btn" id="qNext" onclick="qNext()">下一步</div>
+  </div>
 </div>
+
 <div class="screen" id="sGuide">
- <div class="card">
-  <div class="muted" id="gProgress"></div>
-  <div class="step-bar"><div class="step-bar-inner" id="gBar"></div></div>
-  <div class="step-title" id="gTitle"></div>
- </div>
- <div id="gContent"></div>
- <div class="q-actions">
-  <div class="btn plain" id="gPrev" onclick="gPrev()" style="display:none">上一步</div>
-  <div class="btn" id="gNext" onclick="gNext()">下一步</div>
- </div>
+  <div class="card">
+    <div class="muted" id="gProgress"></div>
+    <div class="step-bar"><div class="step-bar-inner" id="gBar"></div></div>
+    <div class="step-title" id="gTitle"></div>
+  </div>
+  <div id="gContent"></div>
+  <div class="q-actions">
+    <div class="btn plain" id="gPrev" onclick="gPrev()" style="display:none">上一步</div>
+    <div class="btn" id="gNext" onclick="gNext()">下一步</div>
+  </div>
 </div>
+
 <div class="screen" id="sChecklist">
- <div class="card"><div class="h-title">材料待办清单</div><div class="muted">可勾选进度；清单可分享给家人</div></div>
- <div id="clGroups"></div>
- <div class="q-actions"><div class="btn" onclick="shareList()">分享清单给家人</div></div>
+  <div class="card"><div class="h-title">材料待办清单</div><div class="muted">可勾选进度；清单可分享给家人</div></div>
+  <div id="clGroups"></div>
+  <div class="q-actions"><div class="btn" onclick="shareList()">分享清单给家人</div></div>
 </div>
+
 <div class="screen" id="sOffices">
- <div class="card"><input style="width:100%;padding:9px;border:2px solid #eee;border-radius:9px;font-size:13px" id="oSearch" placeholder="搜索机构名称/区" oninput="oFilter()"></div>
- <div class="card" id="oList"></div>
+  <div class="card">
+    <div class="banner" onclick="showScreen('sNotice')">📅 节假日大厅办公时间有调整，点此查看放假安排 ›</div>
+  </div>
+  <div class="card"><input style="width:100%;padding:9px;border:2px solid #eee;border-radius:9px;font-size:13px" id="oSearch" placeholder="搜索机构名称/区" oninput="oFilter()"></div>
+  <div class="card" id="oList"></div>
 </div>
+
 <div class="screen" id="sTax">
- <div class="card"><div class="h-title">税费速查</div><div class="muted" id="taxDisclaimer"></div></div>
- <div class="card" id="taxItems"></div>
- <div class="card"><div class="t-name">缴税方式</div><div id="payWays"></div></div>
- <div class="footer-note" id="taxFooter"></div>
+  <div class="card">
+    <div class="seg">
+      <div class="seg-item active" id="segRes" onclick="switchTax('res')">住宅税费</div>
+      <div class="seg-item" id="segCom" onclick="switchTax('com')">商业类税费</div>
+    </div>
+    <div class="muted" id="taxDisclaimer" style="margin-top:8px"></div>
+  </div>
+  <div class="card" id="taxItems"></div>
+  <div class="card"><div class="t-name">缴税方式</div><div id="payWays"></div></div>
+  <div class="footer-note" id="taxFooter"></div>
 </div>
+
+<div class="screen" id="sTools">
+  <div class="card"><div class="h-title">工具箱</div><div class="muted">买房前后常用的计算、公告与流程</div></div>
+  <div class="card">
+    <div class="purpose-item" onclick="openCalc()"><div class="i-icon">🧮</div><div><div class="i-name">房贷计算器</div><div class="i-desc">等额本息/等额本金，月供与总利息</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="showScreen('sLpr')"><div class="i-icon">📈</div><div><div class="i-name">LPR 更新公告</div><div class="i-desc">最新报价、历史调整与房贷影响</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="showScreen('sNotice')"><div class="i-icon">📅</div><div><div class="i-name">节假日办公安排</div><div class="i-desc">登记大厅放假与值班时间</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="showScreen('sTax');switchTax('com')"><div class="i-icon">🏪</div><div><div class="i-name">商业类税费</div><div class="i-desc">商铺/写字楼/公寓税费速查</div></div><div class="arrow">›</div></div>
+    <div class="purpose-item" onclick="startMortgage()"><div class="i-icon">🏦</div><div><div class="i-name">抵押解押流程</div><div class="i-desc">结清贷款、注销抵押、领回产权</div></div><div class="arrow">›</div></div>
+  </div>
+</div>
+
+<div class="screen" id="sCalc">
+  <div class="card">
+    <div class="field">
+      <label>贷款类型</label>
+      <div class="chips" id="typeChips"></div>
+      <div class="muted" id="cTypeHint" style="margin-top:6px"></div>
+    </div>
+    <div class="field"><label>房屋总价（万元）</label><input id="cTotal" type="number" inputmode="decimal" value="100"></div>
+    <div class="field"><label>首付比例（%）</label><input id="cDown" type="number" inputmode="decimal" value="30"></div>
+    <div class="field"><label>贷款年限（年）</label>
+      <select id="cYears">
+        <option value="5">5 年</option><option value="10">10 年</option><option value="15">15 年</option>
+        <option value="20">20 年</option><option value="25">25 年</option><option value="30" selected>30 年</option>
+      </select>
+    </div>
+    <div class="field"><label>年利率（%）</label><input id="cRate" type="number" step="0.01" inputmode="decimal" value="3.50"></div>
+    <div class="field"><label>还款方式</label><div class="chips" id="modeChips"></div></div>
+    <div class="btn" onclick="calcLoan()">开始计算</div>
+  </div>
+  <div class="card" id="calcResult" style="display:none"></div>
+  <div class="footer-note">结果仅供参考，不含税费、保险、评估费；实际利率与月供以银行审批为准</div>
+</div>
+
+<div class="screen" id="sLpr">
+  <div class="card" id="lprLatest"></div>
+  <div class="card"><div class="h-title">历史调整</div><div id="lprHistory"></div></div>
+  <div class="card"><div class="h-title">对房贷的影响</div><div id="lprImpact"></div></div>
+  <div class="footer-note" id="lprFooter"></div>
+</div>
+
+<div class="screen" id="sNotice">
+  <div class="card"><div class="h-title">登记大厅办公时间</div><div id="noticeRegular"></div></div>
+  <div class="card"><div class="h-title">2027 年法定节假日安排（预计）</div><div class="muted" style="margin-bottom:6px">以国务院办公厅通知及各大厅公告为准</div><div id="noticeHolidays"></div></div>
+  <div class="card"><div class="h-title">办理提示</div><div id="noticeTips"></div></div>
+  <div class="card"><div class="h-title">线上渠道</div><div id="noticeChannels"></div></div>
+  <div class="footer-note" id="noticeFooter"></div>
+</div>
+
 <div class="screen" id="sFaq">
- <div class="card"><div class="h-title">常见问题</div></div>
- <div class="card" id="faqList"></div>
+  <div class="card"><div class="h-title">常见问题</div></div>
+  <div class="card" id="faqList"></div>
 </div>
+
 <div class="nav">
- <a href="#" onclick="showScreen('sHome')" id="navHome">首页</a>
- <a href="#" onclick="showScreen('sOffices')" id="navOffices">机构</a>
- <a href="#" onclick="showScreen('sTax')" id="navTax">税费</a>
- <a href="#" onclick="showScreen('sFaq')" id="navFaq">问答</a>
+  <a href="#" onclick="showScreen('sHome');return false" id="navHome">首页</a>
+  <a href="#" onclick="showScreen('sOffices');return false" id="navOffices">机构</a>
+  <a href="#" onclick="showScreen('sTax');return false" id="navTax">税费</a>
+  <a href="#" onclick="showScreen('sTools');return false" id="navTools">工具</a>
+  <a href="#" onclick="showScreen('sFaq');return false" id="navFaq">问答</a>
 </div>
 <div class="modal" id="officeModal"><div class="modal-panel" id="officePanel"></div></div>
 <script src="data/data.js"></script>
 <script>
-
 const S = SYFC;
-let state = { identity:'', purpose:'', answers:{}, qIdx:0, sel:null, guide:{steps:[], cur:0} };
-function $(id){return document.getElementById(id)}
+const TITLES = {
+  sHome:'沈阳房产办事向导', sPurpose:'选择办理事项', sQuestion:'补充几个问题',
+  sGuide:'办理向导', sChecklist:'材料待办清单', sOffices:'办理机构',
+  sTax:'税费速查', sTools:'工具箱', sCalc:'房贷计算器', sLpr:'LPR 更新公告',
+  sNotice:'节假日办公安排', sFaq:'常见问题'
+};
+const ROOTS = ['sHome','sOffices','sTax','sTools','sFaq'];
+let state = { identity:'', purpose:'', answers:{}, qIdx:0, sel:null, questions:[], guide:{steps:[], cur:0} };
+let taxMode = 'res';
+let calc = { type:'commercial', mode:'equal' };
+
+function $(id){ return document.getElementById(id); }
+
 function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  $(id).classList.add('active');
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
-  const m={sHome:'navHome',sOffices:'navOffices',sTax:'navTax',sFaq:'navFaq'};
-  if(m[id])document.getElementById(m[id]).classList.add('active');
-  document.getElementById('hdBack').style.display=(['sHome','sOffices','sTax','sFaq'].indexOf(id)===-1)?'inline':'none';
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  var el = $(id);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav a').forEach(function(a){ a.classList.remove('active'); });
+  var m = { sHome:'navHome', sOffices:'navOffices', sTax:'navTax', sTools:'navTools', sFaq:'navFaq' };
+  if (m[id]) document.getElementById(m[id]).classList.add('active');
+  $('hdTitle').textContent = TITLES[id] || '沈阳房产办事向导';
+  $('hdBack').style.display = ROOTS.indexOf(id) === -1 ? 'inline' : 'none';
+  window.scrollTo(0,0);
 }
-// home
+
+function goBack(){
+  if (['sCalc','sLpr','sNotice'].some(function(x){ return $(x).classList.contains('active'); })) showScreen('sTools');
+  else if ($('sChecklist').classList.contains('active')) showScreen('sGuide');
+  else if ($('sGuide').classList.contains('active') || $('sQuestion').classList.contains('active')) showScreen('sPurpose');
+  else if ($('sPurpose').classList.contains('active')) showScreen('sHome');
+  else showScreen('sHome');
+}
+
+/* ---------- 首页 / 身份 / 目的 ---------- */
 function renderHome(){
-  const el=$('identityList');el.innerHTML='';
-  S.scenarios.identities.forEach(it=>{
-    const d=document.createElement('div');
-    d.className='identity-item';
-    d.innerHTML='<div class="i-icon">'+it.icon+'</div><div><div class="i-name">'+it.name+'</div><div class="i-desc">'+it.desc+'</div></div><div class="arrow">›</div>';
-    d.onclick=()=>{state.identity=it.id;renderPurpose();showScreen('sPurpose');};
+  var el = $('identityList');
+  el.innerHTML = '';
+  S.scenarios.identities.forEach(function(it){
+    var d = document.createElement('div');
+    d.className = 'identity-item';
+    d.innerHTML = '<div class="i-icon">' + it.icon + '</div><div><div class="i-name">' + it.name + '</div><div class="i-desc">' + it.desc + '</div></div><div class="arrow">›</div>';
+    d.onclick = function(){ state.identity = it.id; renderPurpose(); showScreen('sPurpose'); };
     el.appendChild(d);
   });
 }
 function renderPurpose(){
-  $('purposeIdentity').textContent=(S.scenarios.identities.find(x=>x.id===state.identity)||{}).name||'';
-  const el=$('purposeList');el.innerHTML='';
-  (S.scenarios.purposes[state.identity]||[]).forEach(p=>{
-    const d=document.createElement('div');
-    d.className='purpose-item';
-    d.innerHTML='<div><div class="i-name">'+p.name+'</div><div class="i-desc">'+p.brief+'</div></div><div class="arrow">›</div>';
-    d.onclick=()=>{state.purpose=p.id;startQuestion();};
+  var idt = S.scenarios.identities.find(function(x){ return x.id === state.identity; });
+  $('purposeIdentity').textContent = idt ? idt.name : '';
+  var el = $('purposeList');
+  el.innerHTML = '';
+  (S.scenarios.purposes[state.identity] || []).forEach(function(p){
+    var d = document.createElement('div');
+    d.className = 'purpose-item';
+    d.innerHTML = '<div><div class="i-name">' + p.name + '</div><div class="i-desc">' + p.brief + '</div></div><div class="arrow">›</div>';
+    d.onclick = function(){ state.purpose = p.id; startQuestion(); };
     el.appendChild(d);
   });
 }
-function goBack(){
-  if(state.qIdx>0||state.guide.cur>0){} 
-  if(document.getElementById('sQuestion').classList.contains('active')){showScreen('sPurpose');}
-  else if(document.getElementById('sGuide').classList.contains('active')){showScreen('sPurpose');}
-  else if(document.getElementById('sChecklist').classList.contains('active')){showScreen('sGuide');}
-  else showScreen('sHome');
+function startMortgage(){
+  state.identity = 'mortgage';
+  renderPurpose();
+  showScreen('sPurpose');
 }
+
+/* ---------- 问卷 ---------- */
 function startQuestion(){
-  state.answers={};state.qIdx=0;state.sel=null;
-  const qs=S.scenarios.questions[state.purpose]||[];
-  state.questions=qs;
-  renderQuestion();showScreen('sQuestion');
+  state.answers = {}; state.qIdx = 0; state.sel = null;
+  state.questions = S.scenarios.questions[state.purpose] || [];
+  if (!state.questions.length) { startGuide(); return; }
+  renderQuestion();
+  showScreen('sQuestion');
 }
 function renderQuestion(){
-  const qs=state.questions||[];
-  $('qProgress').textContent='第'+(state.qIdx+1)+'题 / 共'+qs.length+'题';
-  const q=qs[state.qIdx];
-  $('qTitle').textContent=q.title;
-  const el=$('qOptions');el.innerHTML='';
-  (q.options||[]).forEach(o=>{
-    const d=document.createElement('div');
-    d.className='q-option'+(state.sel===o.value?' active':'');
-    d.innerHTML='<div class="q-dot"></div><div>'+o.label+'</div>';
-    d.onclick=()=>{state.sel=o.value;renderQuestion();};
+  var qs = state.questions;
+  $('qProgress').textContent = '第' + (state.qIdx + 1) + '题 / 共' + qs.length + '题';
+  var q = qs[state.qIdx];
+  $('qTitle').textContent = q.title;
+  var el = $('qOptions');
+  el.innerHTML = '';
+  (q.options || []).forEach(function(o){
+    var d = document.createElement('div');
+    d.className = 'q-option' + (state.sel === o.value ? ' active' : '');
+    d.innerHTML = '<div class="q-dot"></div><div>' + o.label + '</div>';
+    d.onclick = function(){ state.sel = o.value; renderQuestion(); };
     el.appendChild(d);
   });
-  $('qPrev').style.display=state.qIdx>0?'block':'none';
-  $('qNext').textContent=state.qIdx===qs.length-1?'完成问卷，开始向导':'下一步';
+  $('qPrev').style.display = state.qIdx > 0 ? 'block' : 'none';
+  $('qNext').textContent = state.qIdx === qs.length - 1 ? '完成问卷，开始向导' : '下一步';
 }
-function qPrev(){if(state.qIdx>0){state.qIdx--;state.sel=state.answers[state.questions[state.qIdx].id]||null;renderQuestion();}}
+function qPrev(){
+  if (state.qIdx > 0) {
+    state.qIdx--;
+    state.sel = state.answers[state.questions[state.qIdx].id] || null;
+    renderQuestion();
+  }
+}
 function qNext(){
-  const q=state.questions[state.qIdx];
-  if(state.sel==null){alert('请选择一个选项');return;}
-  state.answers[q.id]=state.sel;
-  if(state.qIdx<state.questions.length-1){state.qIdx++;state.sel=state.answers[state.questions[state.qIdx].id]||null;renderQuestion();}
-  else startGuide();
+  var q = state.questions[state.qIdx];
+  if (state.sel == null) { alert('请选择一个选项'); return; }
+  state.answers[q.id] = state.sel;
+  if (state.qIdx < state.questions.length - 1) {
+    state.qIdx++;
+    state.sel = state.answers[state.questions[state.qIdx].id] || null;
+    renderQuestion();
+  } else startGuide();
 }
-function matchWhen(when,answers){
-  if(!when)return true;
-  return Object.keys(when).every(k=>{const vals=when[k];const cur=answers[k];return Array.isArray(vals)?vals.indexOf(cur)!==-1:String(cur)===String(vals);});
+function matchWhen(when, answers){
+  if (!when) return true;
+  return Object.keys(when).every(function(k){
+    var vals = when[k], cur = answers[k];
+    return Array.isArray(vals) ? vals.indexOf(cur) !== -1 : String(cur) === String(vals);
+  });
 }
+
+/* ---------- 向导 ---------- */
 function startGuide(){
-  const sc=S.scenarios.scenarios[state.purpose];
-  if(!sc){alert('该场景向导数据建设中');showScreen('sPurpose');return;}
-  state.guide={steps:sc.steps,cur:0};
-  renderGuide();showScreen('sGuide');
+  var sc = S.scenarios.scenarios[state.purpose];
+  if (!sc) { alert('该场景向导数据建设中'); showScreen('sPurpose'); return; }
+  state.guide = { steps: sc.steps, cur: 0 };
+  renderGuide();
+  showScreen('sGuide');
 }
 function renderGuide(){
-  const g=state.guide;const step=g.steps[g.cur];
-  $('gProgress').textContent='第'+(g.cur+1)+'步 / 共'+g.steps.length+'步';
-  $('gBar').style.width=((g.cur+1)/g.steps.length*100)+'%';
-  $('gTitle').textContent=step.title;
-  const typeMap={material:'📄 准备材料',process:'⚙️ 怎么办',tax:'💰 税费',note:'💡 提示'};
-  const items=(step.items||[]).filter(it=>matchWhen(it.showWhen,state.answers));
-  let html='';
-  items.forEach(it=>{
-    html+='<div class="card"><div class="item-type">'+(typeMap[it.type]||it.type)+'</div>';
-    html+='<div class="item-text">'+it.content+'</div>';
-    if(it.note)html+='<div class="item-note">'+it.note+'</div>';
-    if(it.special)html+='<div><span class="special-tag">特殊情况</span></div>';
-    html+='</div>';
+  var g = state.guide, step = g.steps[g.cur];
+  $('gProgress').textContent = '第' + (g.cur + 1) + '步 / 共' + g.steps.length + '步';
+  $('gBar').style.width = ((g.cur + 1) / g.steps.length * 100) + '%';
+  $('gTitle').textContent = step.title;
+  var typeMap = { material:'📄 准备材料', process:'⚙️ 怎么办', tax:'💰 税费', note:'💡 提示', fee:'💳 费用', time:'⏱️ 时效' };
+  var items = (step.items || []).filter(function(it){ return matchWhen(it.showWhen, state.answers); });
+  var html = '';
+  items.forEach(function(it){
+    html += '<div class="card"><div class="item-type">' + (typeMap[it.type] || it.type) + '</div>';
+    html += '<div class="item-text">' + it.content + '</div>';
+    if (it.note) html += '<div class="item-note">' + it.note + '</div>';
+    if (it.special) html += '<div><span class="special-tag">特殊情况</span></div>';
+    html += '</div>';
   });
-  if(step.offices&&step.offices.length){
-    html+='<div class="card"><div class="item-type">📍 去哪里办</div>';
-    step.offices.forEach(oid=>{
-      const o=S.offices.list.find(x=>x.id===oid);
-      if(!o)return;
-      html+='<div class="office-chip" onclick="openOfficeModal(\''+oid+'\')"><div class="oc-name">'+o.name+'</div><div class="oc-addr">'+o.address+'</div><div class="oc-nav">导航去 ›</div></div>';
+  if (step.offices && step.offices.length) {
+    html += '<div class="card"><div class="item-type">📍 去哪里办</div>';
+    step.offices.forEach(function(oid){
+      var o = S.offices.list.find(function(x){ return x.id === oid; });
+      if (!o) return;
+      html += '<div class="office-chip" onclick="openOfficeModal(\'' + oid + '\')"><div class="oc-name">' + o.name + '</div><div class="oc-addr">' + o.address + '</div><div class="oc-nav">导航去 ›</div></div>';
     });
-    html+='</div>';
+    html += '</div>';
   }
-  $('gContent').innerHTML=html;
-  $('gPrev').style.display=g.cur>0?'block':'none';
-  $('gNext').textContent=g.cur===g.steps.length-1?'完成，查看待办清单':'下一步';
+  $('gContent').innerHTML = html;
+  $('gPrev').style.display = g.cur > 0 ? 'block' : 'none';
+  $('gNext').textContent = g.cur === g.steps.length - 1 ? '完成，查看待办清单' : '下一步';
 }
-function gPrev(){if(state.guide.cur>0){state.guide.cur--;renderGuide();}}
+function gPrev(){ if (state.guide.cur > 0) { state.guide.cur--; renderGuide(); } }
 function gNext(){
-  if(state.guide.cur<state.guide.steps.length-1){state.guide.cur++;renderGuide();return;}
-  renderChecklist();showScreen('sChecklist');
+  if (state.guide.cur < state.guide.steps.length - 1) { state.guide.cur++; renderGuide(); return; }
+  renderChecklist();
+  showScreen('sChecklist');
 }
+
+/* ---------- 清单 ---------- */
 function renderChecklist(){
-  const sc=S.scenarios.scenarios[state.purpose];
-  const el=$('clGroups');el.innerHTML='';
-  sc.steps.forEach((step,si)=>{
-    const items=(step.items||[]).filter(it=>it.type==='material'&&matchWhen(it.showWhen,state.answers));
-    if(!items.length)return;
-    let html='<div class="cl-gtitle">'+step.title+'</div>';
-    items.forEach((it,idx)=>{
-      const key='s'+si+'_'+idx;
-      const done=!!(JSON.parse(localStorage.getItem('webcl')||'{}')[key]);
-      html+='<div class="cl-item"><input type="checkbox" class="cl-cb" '+(done?'checked':'')+' onchange="toggleCl(\''+key+'\',this)"><div><div class="cl-text'+(done?' done':'')+'" id="clt_'+key+'">'+it.content+(it.special?' <span class="special-tag">特殊</span>':'')+'</div>'+(it.note?'<div class="cl-note">'+it.note+'</div>':'')+'</div></div>';
+  var sc = S.scenarios.scenarios[state.purpose];
+  var el = $('clGroups');
+  el.innerHTML = '';
+  var saved = JSON.parse(localStorage.getItem('webcl') || '{}');
+  sc.steps.forEach(function(step, si){
+    var items = (step.items || []).filter(function(it){
+      return it.type === 'material' && matchWhen(it.showWhen, state.answers);
     });
-    el.insertAdjacentHTML('beforeend','<div class="card">'+html+'</div>');
+    if (!items.length) return;
+    var html = '<div class="cl-gtitle">' + step.title + '</div>';
+    items.forEach(function(it, idx){
+      var key = 's' + si + '_' + idx;
+      var done = !!saved[key];
+      html += '<div class="cl-item"><input type="checkbox" class="cl-cb" ' + (done ? 'checked' : '') + ' onchange="toggleCl(\'' + key + '\',this)"><div><div class="cl-text' + (done ? ' done' : '') + '" id="clt_' + key + '">' + it.content + (it.special ? ' <span class="special-tag">特殊</span>' : '') + '</div>' + (it.note ? '<div class="cl-note">' + it.note + '</div>' : '') + '</div></div>';
+    });
+    el.insertAdjacentHTML('beforeend', '<div class="card">' + html + '</div>');
   });
 }
-function toggleCl(key,cb){
-  const st=JSON.parse(localStorage.getItem('webcl')||'{}');
-  st[key]=!!cb.checked;localStorage.setItem('webcl',JSON.stringify(st));
-  const t=document.getElementById('clt_'+key);if(t)t.classList.toggle('done',cb.checked);
+function toggleCl(key, cb){
+  var st = JSON.parse(localStorage.getItem('webcl') || '{}');
+  st[key] = !!cb.checked;
+  localStorage.setItem('webcl', JSON.stringify(st));
+  var t = document.getElementById('clt_' + key);
+  if (t) t.classList.toggle('done', cb.checked);
 }
-function shareList(){if(navigator.share)navigator.share({title:'房产材料清单',text:'我的房产办理材料清单'}).catch(()=>{});else alert('请用微信小程序版分享');}
-// offices
+function shareList(){
+  if (navigator.share) navigator.share({ title:'房产材料清单', text:'我的房产办理材料清单' }).catch(function(){});
+  else alert('请用微信小程序版分享');
+}
+
+/* ---------- 机构 ---------- */
 function renderOffices(){
-  const el=$('oList');el.innerHTML='';
-  S.offices.list.forEach(o=>{
-    const d=document.createElement('div');
-    d.className='o-item';
-    d.innerHTML='<div class="o-name">'+o.name+'</div><div class="o-addr">'+o.address+'</div>';
-    d.onclick=()=>openOfficeModal(o.id);
+  var el = $('oList');
+  el.innerHTML = '';
+  S.offices.list.forEach(function(o){
+    var d = document.createElement('div');
+    d.className = 'o-item';
+    d.innerHTML = '<div class="o-name">' + o.name + '</div><div class="o-addr">' + o.address + '</div>';
+    d.onclick = function(){ openOfficeModal(o.id); };
     el.appendChild(d);
   });
 }
 function oFilter(){
-  const kw=document.getElementById('oSearch').value;
-  const el=$('oList');el.innerHTML='';
-  S.offices.list.filter(o=>!kw||(o.name+o.address+o.district).indexOf(kw)!==-1).forEach(o=>{
-    const d=document.createElement('div');
-    d.className='o-item';
-    d.innerHTML='<div class="o-name">'+o.name+'</div><div class="o-addr">'+o.address+'</div>';
-    d.onclick=()=>openOfficeModal(o.id);
+  var kw = $('oSearch').value;
+  var el = $('oList');
+  el.innerHTML = '';
+  S.offices.list.filter(function(o){
+    return !kw || (o.name + o.address + o.district).indexOf(kw) !== -1;
+  }).forEach(function(o){
+    var d = document.createElement('div');
+    d.className = 'o-item';
+    d.innerHTML = '<div class="o-name">' + o.name + '</div><div class="o-addr">' + o.address + '</div>';
+    d.onclick = function(){ openOfficeModal(o.id); };
     el.appendChild(d);
   });
 }
 function openOfficeModal(id){
-  const o=S.offices.list.find(x=>x.id===id);
-  if(!o)return;
-  let html='<div class="o-dname" style="font-size:16px;font-weight:bold">'+o.name+'</div>';
-  html+='<div style="font-size:13px;margin-top:6px">'+o.address+'</div>';
-  html+='<div style="font-size:12px;color:#666;margin-top:6px">🕐 '+o.hours+'</div>';
-  if(o.traffic)html+='<div style="font-size:12px;color:#666;margin-top:4px">🚌 '+o.traffic+'</div>';
-  if(o.business)html+='<div style="font-size:12px;color:#666;margin-top:4px">📋 '+o.business.slice(0,120)+'…</div>';
-  html+='<div class="modal-btns">';
-  if(o.tel)html+='<a href="tel:'+o.tel+'" style="background:#eaf4ec;color:var(--green)">📞 打电话</a>';
-  else html+='<button style="background:#eee">暂无电话</button>';
-  html+='<a href="https://uri.amap.com/search?keyword='+encodeURIComponent(o.name+' '+o.address)+'&city=沈阳" target="_blank" rel="noopener" style="background:var(--green);color:#fff">🚗 导航去</a>';
-  html+='</div>';
-  $('officePanel').innerHTML=html;
+  var o = S.offices.list.find(function(x){ return x.id === id; });
+  if (!o) return;
+  var html = '<div style="font-size:16px;font-weight:bold">' + o.name + '</div>';
+  html += '<div style="font-size:13px;margin-top:6px">' + o.address + '</div>';
+  html += '<div style="font-size:12px;color:#666;margin-top:6px">🕐 ' + o.hours + '</div>';
+  if (o.traffic) html += '<div style="font-size:12px;color:#666;margin-top:4px">🚌 ' + o.traffic + '</div>';
+  if (o.business) html += '<div style="font-size:12px;color:#666;margin-top:4px">📋 ' + o.business.slice(0, 120) + '…</div>';
+  html += '<div class="modal-btns">';
+  if (o.tel) html += '<a href="tel:' + o.tel + '" style="background:#eaf4ec;color:#1a7f37">📞 打电话</a>';
+  else html += '<button style="background:#eee;border:0">暂无电话</button>';
+  html += '<a href="https://uri.amap.com/search?keyword=' + encodeURIComponent(o.name + ' ' + o.address) + '&city=沈阳" target="_blank" rel="noopener" style="background:#1a7f37;color:#fff">🚗 导航去</a>';
+  html += '</div>';
+  $('officePanel').innerHTML = html;
   $('officeModal').classList.add('show');
 }
-document.getElementById('officeModal').onclick=function(e){if(e.target===this)this.classList.remove('show')};
-// tax
-function renderTax(){
-  const d=S.tax;
-  $('taxDisclaimer').textContent=d.disclaimer;
-  let h='';
-  d.items.forEach(it=>{h+='<div class="t-name">'+it.name+'</div><div class="t-detail">'+it.detail+'</div>';});
-  $('taxItems').innerHTML=h;
-  let p='';d.payWays.forEach(w=>{p+='<div class="t-detail">· '+w+'</div>';});
-  $('payWays').innerHTML=p;
-  $('taxFooter').textContent='数据核对 '+d.updatedAt+' · 以办理窗口核定为准';
+document.getElementById('officeModal').onclick = function(e){ if (e.target === this) this.classList.remove('show'); };
+
+/* ---------- 税费（住宅 / 商业） ---------- */
+function switchTax(mode){
+  taxMode = mode;
+  $('segRes').classList.toggle('active', mode === 'res');
+  $('segCom').classList.toggle('active', mode === 'com');
+  renderTax();
 }
-// faq
+function renderTax(){
+  var d = taxMode === 'com' ? S.taxCommercial : S.tax;
+  $('taxDisclaimer').textContent = d.disclaimer;
+  var h = '';
+  d.items.forEach(function(it){
+    h += '<div class="t-name">' + it.name + '</div><div class="t-detail">' + it.detail + '</div>';
+  });
+  $('taxItems').innerHTML = h;
+  var p = '';
+  d.payWays.forEach(function(w){ p += '<div class="t-detail">· ' + w + '</div>'; });
+  $('payWays').innerHTML = p;
+  $('taxFooter').textContent = '数据核对 ' + d.updatedAt + ' · 以办理窗口/税务机关核定为准';
+}
+
+/* ---------- 房贷计算器 ---------- */
+function openCalc(){
+  showScreen('sCalc');
+  syncCalcChips();
+  $('cRate').value = S.loanPresets[calc.type].rate.toFixed(2);
+}
+function syncCalcChips(){
+  var tc = $('typeChips'), mc = $('modeChips');
+  tc.innerHTML = '';
+  Object.keys(S.loanPresets).forEach(function(k){
+    var c = document.createElement('div');
+    c.className = 'chip' + (calc.type === k ? ' active' : '');
+    c.textContent = S.loanPresets[k].name;
+    c.onclick = function(){
+      calc.type = k;
+      $('cRate').value = S.loanPresets[k].rate.toFixed(2);
+      syncCalcChips();
+    };
+    tc.appendChild(c);
+  });
+  mc.innerHTML = '';
+  [{ k:'equal', n:'等额本息' }, { k:'principal', n:'等额本金' }].forEach(function(o){
+    var c = document.createElement('div');
+    c.className = 'chip' + (calc.mode === o.k ? ' active' : '');
+    c.textContent = o.n;
+    c.onclick = function(){ calc.mode = o.k; syncCalcChips(); };
+    mc.appendChild(c);
+  });
+  $('cTypeHint').textContent = S.loanPresets[calc.type].note;
+}
+function money(x){
+  return x.toLocaleString('zh-CN', { minimumFractionDigits:2, maximumFractionDigits:2 });
+}
+function calcLoan(){
+  var total = parseFloat($('cTotal').value) * 10000;
+  var downPct = parseFloat($('cDown').value);
+  var years = parseInt($('cYears').value, 10);
+  var rate = parseFloat($('cRate').value);
+  if (!isFinite(total) || total <= 0) { alert('请输入房屋总价'); return; }
+  if (!isFinite(downPct) || downPct < 0 || downPct >= 100) { alert('首付比例应在 0—99% 之间'); return; }
+  if (!isFinite(years) || years <= 0) { alert('请选择贷款年限'); return; }
+  if (!isFinite(rate) || rate < 0) { alert('请输入有效年利率'); return; }
+
+  var down = total * downPct / 100;
+  var loan = total - down;
+  var n = years * 12;
+  var r = rate / 100 / 12;
+  var first, last, totalInterest, totalPay, mainLabel, mainValue;
+
+  if (calc.mode === 'equal') {
+    var monthly = r === 0 ? loan / n : loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    totalPay = monthly * n;
+    totalInterest = totalPay - loan;
+    mainLabel = '每月月供（等额本息）';
+    mainValue = '¥ ' + money(monthly);
+  } else {
+    var principal = loan / n;
+    first = principal + loan * r;
+    last = principal + principal * r;
+    totalInterest = loan * r * (n + 1) / 2;
+    totalPay = loan + totalInterest;
+    mainLabel = '首月月供（等额本金）';
+    mainValue = '¥ ' + money(first);
+  }
+
+  var html = '<div class="calc-hero"><div class="calc-label">' + mainLabel + '</div><div class="calc-big">' + mainValue + '</div></div>';
+  html += '<div class="kv"><span>贷款金额</span><b>' + money(loan / 10000) + ' 万元</b></div>';
+  html += '<div class="kv"><span>首付金额</span><b>' + money(down / 10000) + ' 万元（' + downPct + '%）</b></div>';
+  if (calc.mode === 'principal') {
+    html += '<div class="kv"><span>末月月供</span><b>¥ ' + money(last) + '</b></div>';
+    html += '<div class="kv"><span>每月递减</span><b>约 ¥ ' + money(loan * r / n) + '</b></div>';
+  }
+  html += '<div class="kv"><span>支付总利息</span><b>' + money(totalInterest / 10000) + ' 万元</b></div>';
+  html += '<div class="kv"><span>还款总额</span><b>' + money(totalPay / 10000) + ' 万元</b></div>';
+  html += '<div class="kv"><span>利息占还款额</span><b>' + (totalInterest / totalPay * 100).toFixed(1) + '%</b></div>';
+  html += '<div class="muted" style="margin-top:8px">按年利率 ' + rate.toFixed(2) + '%、' + years + ' 年（' + n + ' 期）测算</div>';
+  var box = $('calcResult');
+  box.innerHTML = html;
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ---------- LPR ---------- */
+function renderLpr(){
+  var d = S.lpr, L = d.latest;
+  $('lprLatest').innerHTML =
+    '<div class="muted">最新报价 · ' + L.date + '</div>' +
+    '<div class="lpr-big">' + L.fiveYear.toFixed(2) + '%<span>5年期以上</span></div>' +
+    '<div class="lpr-row">1年期 <b>' + L.oneYear.toFixed(2) + '%</b> · 5年期以上 <b>' + L.fiveYear.toFixed(2) + '%</b></div>' +
+    '<div class="muted" style="margin-top:8px;line-height:1.5">' + L.summary + '</div>' +
+    '<div class="muted" style="margin-top:6px">下次公布：' + d.next + '</div>';
+
+  var h = '<table class="lpr-table"><tr><th>公布日期</th><th>1年期</th><th>5年期以上</th><th>说明</th></tr>';
+  d.history.forEach(function(x){
+    h += '<tr><td>' + x.date + '</td><td>' + x.oneYear.toFixed(2) + '%</td><td><b>' + x.fiveYear.toFixed(2) + '%</b></td><td>' + x.note + '</td></tr>';
+  });
+  h += '</table>';
+  $('lprHistory').innerHTML = h;
+
+  var im = '';
+  d.impact.forEach(function(t){ im += '<div class="t-detail">· ' + t + '</div>'; });
+  $('lprImpact').innerHTML = im;
+  $('lprFooter').textContent = '数据来源：' + d.source + ' · 核对 ' + d.updatedAt;
+}
+
+/* ---------- 节假日 ---------- */
+function renderNotice(){
+  var d = S.notices;
+  var r = '';
+  d.regular.forEach(function(x){
+    r += '<div class="notice-row"><span class="nr-name">' + x.label + '</span><span class="nr-period">' + x.value + '</span></div>';
+  });
+  $('noticeRegular').innerHTML = r;
+
+  var h = '';
+  d.holidays.forEach(function(x){
+    h += '<div class="notice-row"><span class="nr-name">' + x.name + '</span><span class="nr-period">' + x.period + '<div class="muted" style="margin-top:3px">' + x.note + '</div></span><span class="status">' + x.status + '</span></div>';
+  });
+  $('noticeHolidays').innerHTML = h;
+
+  var t = '';
+  d.tips.forEach(function(x){ t += '<div class="t-detail">· ' + x + '</div>'; });
+  $('noticeTips').innerHTML = t;
+
+  var c = '';
+  d.channels.forEach(function(x){ c += '<div class="t-detail">· ' + x + '</div>'; });
+  $('noticeChannels').innerHTML = c;
+  $('noticeFooter').textContent = '更新 ' + d.updatedAt + ' · 放假安排以国务院办公厅及各大厅公告为准';
+}
+
+/* ---------- FAQ ---------- */
 function renderFaq(){
-  const el=$('faqList');
-  S.faq.list.forEach((f,i)=>{
-    const d=document.createElement('div');
-    d.innerHTML='<div class="f-q" onclick="toggleFaq('+i+')"><span>'+f.q+'</span><span id="faqArrow'+i+'">＋</span></div><div class="f-a" id="faqA'+i+'" style="display:none">'+f.a+'</div>';
+  var el = $('faqList');
+  S.faq.list.forEach(function(f, i){
+    var d = document.createElement('div');
+    d.innerHTML = '<div class="f-q" onclick="toggleFaq(' + i + ')"><span>' + f.q + '</span><span id="faqArrow' + i + '">＋</span></div><div class="f-a" id="faqA' + i + '" style="display:none">' + f.a + '</div>';
     el.appendChild(d);
   });
 }
 function toggleFaq(i){
-  const a=document.getElementById('faqA'+i);const ar=document.getElementById('faqArrow'+i);
-  const on=a.style.display==='block';
-  a.style.display=on?'none':'block';ar.textContent=on?'＋':'－';
+  var a = document.getElementById('faqA' + i), ar = document.getElementById('faqArrow' + i);
+  var on = a.style.display === 'block';
+  a.style.display = on ? 'none' : 'block';
+  ar.textContent = on ? '＋' : '－';
 }
-renderHome();renderOffices();renderTax();renderFaq();showScreen('sHome');
 
+renderHome();
+renderOffices();
+renderTax();
+renderLpr();
+renderNotice();
+renderFaq();
+showScreen('sHome');
 </script>
 </body>
 </html>

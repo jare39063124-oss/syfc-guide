@@ -1,0 +1,120 @@
+<view class="page">
+  <view class="card seg">
+    <view class="seg-item {{tab === 'calc' ? 'active' : ''}}" data-tab="calc" bindtap="switchTab">计算器</view>
+    <view class="seg-item {{tab === 'lpr' ? 'active' : ''}}" data-tab="lpr" bindtap="switchTab">LPR</view>
+    <view class="seg-item {{tab === 'notice' ? 'active' : ''}}" data-tab="notice" bindtap="switchTab">节假日</view>
+    <view class="seg-item {{tab === 'com' ? 'active' : ''}}" data-tab="com" bindtap="switchTab">商业税</view>
+  </view>
+
+  <block wx:if="{{tab === 'calc'}}">
+    <view class="card">
+      <view class="f-label">贷款类型</view>
+      <view class="chips">
+        <view class="chip {{type === 'commercial' ? 'active' : ''}}" data-k="commercial" bindtap="setType">商业贷款</view>
+        <view class="chip {{type === 'fund' ? 'active' : ''}}" data-k="fund" bindtap="setType">公积金贷款</view>
+      </view>
+      <view class="muted" style="margin-top: 10rpx;">{{typeNote}}</view>
+
+      <view class="f-label">房屋总价（万元）</view>
+      <input class="f-input" type="digit" value="{{total}}" data-f="total" bindinput="onInput" />
+
+      <view class="f-label">首付比例（%）</view>
+      <input class="f-input" type="digit" value="{{down}}" data-f="down" bindinput="onInput" />
+
+      <view class="f-label">贷款年限（年）</view>
+      <input class="f-input" type="number" value="{{years}}" data-f="years" bindinput="onInput" />
+
+      <view class="f-label">年利率（%）</view>
+      <input class="f-input" type="digit" value="{{rate}}" data-f="rate" bindinput="onInput" />
+
+      <view class="f-label">还款方式</view>
+      <view class="chips">
+        <view class="chip {{mode === 'equal' ? 'active' : ''}}" data-m="equal" bindtap="setMode">等额本息</view>
+        <view class="chip {{mode === 'principal' ? 'active' : ''}}" data-m="principal" bindtap="setMode">等额本金</view>
+      </view>
+
+      <view class="btn-calc" bindtap="calc">开始计算</view>
+    </view>
+
+    <view class="card" wx:if="{{result}}">
+      <view class="calc-hero">
+        <view class="calc-label">{{result.mainLabel}}（{{result.modeLabel}}）</view>
+        <view class="calc-big">{{result.mainValue}}</view>
+      </view>
+      <view class="kv"><text>贷款金额</text><text class="kv-b">{{result.loanText}}</text></view>
+      <view class="kv"><text>首付金额</text><text class="kv-b">{{result.downText}}</text></view>
+      <view class="kv" wx:if="{{result.lastText}}"><text>末月月供</text><text class="kv-b">{{result.lastText}}</text></view>
+      <view class="kv" wx:if="{{result.decreaseText}}"><text>每月递减</text><text class="kv-b">{{result.decreaseText}}</text></view>
+      <view class="kv"><text>支付总利息</text><text class="kv-b">{{result.interestText}}</text></view>
+      <view class="kv"><text>还款总额</text><text class="kv-b">{{result.totalText}}</text></view>
+      <view class="kv"><text>利息占还款额</text><text class="kv-b">{{result.ratioText}}</text></view>
+      <view class="muted" style="margin-top: 12rpx;">{{result.note}}</view>
+    </view>
+    <view class="footer-note muted">结果仅供参考，不含税费、保险、评估费；实际利率与月供以银行审批为准</view>
+  </block>
+
+  <block wx:if="{{tab === 'lpr'}}">
+    <view class="card">
+      <view class="muted">最新报价 · {{lpr.latest.date}}</view>
+      <view class="lpr-big">{{lpr.latest.fiveYearText}}%<text class="lpr-unit">5年期以上</text></view>
+      <view class="lpr-row">1年期 <text class="kv-b">{{lpr.latest.oneYearText}}%</text> · 5年期以上 <text class="kv-b">{{lpr.latest.fiveYearText}}%</text></view>
+      <view class="muted" style="margin-top: 12rpx;">{{lpr.latest.summary}}</view>
+      <view class="muted" style="margin-top: 8rpx;">下次公布：{{lpr.next}}</view>
+    </view>
+    <view class="card">
+      <view class="t-name">历史调整</view>
+      <view class="lpr-row" wx:for="{{lpr.history}}" wx:key="date">
+        <text class="lpr-date">{{item.date}}</text> 1年 {{item.oneYearText}}% / 5年 {{item.fiveYearText}}% <text class="muted">{{item.note}}</text>
+      </view>
+    </view>
+    <view class="card">
+      <view class="t-name">对房贷的影响</view>
+      <view class="t-detail" wx:for="{{lpr.impact}}" wx:key="idx">· {{item}}</view>
+    </view>
+    <view class="footer-note muted">数据来源：{{lpr.source}} · 核对 {{lpr.updatedAt}}</view>
+  </block>
+
+  <block wx:if="{{tab === 'notice'}}">
+    <view class="card">
+      <view class="t-name">登记大厅办公时间</view>
+      <view class="kv" wx:for="{{notices.regular}}" wx:key="label"><text>{{item.label}}</text><text class="kv-b">{{item.value}}</text></view>
+    </view>
+    <view class="card">
+      <view class="t-name">2027 年法定节假日安排（预计）</view>
+      <view class="muted" style="margin-bottom: 8rpx;">以国务院办公厅通知及各大厅公告为准</view>
+      <view class="holiday" wx:for="{{notices.holidays}}" wx:key="name">
+        <view class="holiday-head">
+          <text class="holiday-name">{{item.name}}</text>
+          <text class="holiday-period">{{item.period}}</text>
+          <text class="status">{{item.status}}</text>
+        </view>
+        <view class="muted">{{item.note}}</view>
+      </view>
+    </view>
+    <view class="card">
+      <view class="t-name">办理提示</view>
+      <view class="t-detail" wx:for="{{notices.tips}}" wx:key="idx">· {{item}}</view>
+    </view>
+    <view class="card">
+      <view class="t-name">线上渠道</view>
+      <view class="t-detail" wx:for="{{notices.channels}}" wx:key="idx">· {{item}}</view>
+    </view>
+    <view class="footer-note muted">更新 {{notices.updatedAt}} · 放假安排以官方公告为准</view>
+  </block>
+
+  <block wx:if="{{tab === 'com'}}">
+    <view class="card">
+      <view class="t-name">商业类税费速查</view>
+      <view class="muted">{{tax.disclaimer}}</view>
+    </view>
+    <view class="card" wx:for="{{tax.items}}" wx:key="id">
+      <view class="t-name">{{item.name}}</view>
+      <view class="t-detail">{{item.detail}}</view>
+    </view>
+    <view class="card">
+      <view class="t-name">缴税方式</view>
+      <view class="t-detail" wx:for="{{tax.payWays}}" wx:key="idx">· {{item}}</view>
+    </view>
+    <view class="footer-note muted">数据核对 {{tax.updatedAt}} · 以办理窗口/税务机关核定为准</view>
+  </block>
+</view>

@@ -848,3 +848,172 @@ var SYFC = {
   ]
  }
 };
+
+/* ===== 2026-12-22 新增功能：抵押解押 / 商业税费 / 节假日 / 房贷计算器 / LPR ===== */
+
+/* 身份图标统一用 emoji（原来显示 buy/sell 字样） */
+var SYFC_ICONS = { buy:'🏠', sell:'💰', family:'👨‍👩‍👧', inherit:'🕯️', mortgage:'🏦' };
+SYFC.scenarios.identities.forEach(function(x){ if (SYFC_ICONS[x.id]) x.icon = SYFC_ICONS[x.id]; });
+
+/* ---------- 1. 抵押解押 ---------- */
+SYFC.scenarios.identities.push({
+  id:'mortgage', name:'抵押 / 解押', icon:'🏦', desc:'还清贷款注销抵押、领回产权'
+});
+SYFC.scenarios.purposes.mortgage = [
+  { id:'mortgage_release', name:'还清贷款解押（抵押权注销）', brief:'结清证明+注销登记，通常当场办结、不收费' }
+];
+SYFC.scenarios.questions.mortgage_release = [
+  { id:'q_loan_type', title:'原来的贷款类型？', type:'radio', options:[
+    { value:'commercial', label:'商业贷款' },
+    { value:'fund', label:'公积金贷款' },
+    { value:'combo', label:'组合贷款（商贷+公积金）' }
+  ]},
+  { id:'q_mortgage_marriage', title:'产权人婚姻状况？', type:'radio', options:[
+    { value:'married', label:'已婚' },
+    { value:'single', label:'未婚' },
+    { value:'divorced', label:'离婚' },
+    { value:'widowed', label:'丧偶' }
+  ]},
+  { id:'q_handle', title:'打算怎么办理注销？', type:'radio', options:[
+    { value:'bank', label:'银行代办' },
+    { value:'self', label:'自己去登记中心' },
+    { value:'online', label:'线上办理' }
+  ]},
+  { id:'q_entrust', title:'本人到场吗？', type:'radio', options:[
+    { value:'self', label:'本人办理' },
+    { value:'entrust', label:'委托他人' }
+  ]}
+];
+SYFC.scenarios.scenarios.mortgage_release = {
+  identity:'mortgage', purpose:'mortgage_release', title:'还清贷款解押（抵押权注销）向导',
+  steps:[
+    { no:1, title:'第一步：还清贷款，向银行取材料', items:[
+      { type:'material', content:'贷款结清证明（原件1份，加盖银行公章）', note:'结清后向贷款银行申请，注明“贷款本息已全部结清”' },
+      { type:'material', content:'不动产登记证明 / 原他项权证（原件1份）', note:'抵押时由银行保管，解押时由银行返还；遗失的由银行出具情况说明' },
+      { type:'material', content:'抵押权注销登记申请书（银行盖章，原件1份）', note:'窗口或线上下载，需抵押权人（银行）签章' },
+      { type:'material', content:'银行营业执照复印件（加盖公章）+ 授权委托书 + 经办人身份证（原件及复印件1份）', showWhen:{ q_handle:['bank'] }, special:true, note:'银行代办时由银行准备' },
+      { type:'process', content:'提前 1—3 个工作日向银行预约结清；结清后银行一般 5—10 个工作日出具结清证明、返还他项权证' },
+      { type:'note', content:'组合贷：公积金中心与商业银行分别出具结清证明、分别办理注销，可同窗一并受理', showWhen:{ q_loan_type:['combo'] }, special:true },
+      { type:'note', content:'结清前确认无逾期欠款、无提前还款违约金；保留还款凭证和结清短信' }
+    ]},
+    { no:2, title:'第二步：准备产权人材料', items:[
+      { type:'material', content:'产权人身份证（原件1份，复印件2份）' },
+      { type:'material', content:'不动产权证书 / 房产证（原件1份，复印件1份：首页、附记页全部）' },
+      { type:'material', content:'结婚证（原件1份，复印件2份）', showWhen:{ q_mortgage_marriage:['married'] }, special:true, note:'夫妻共有房产：夫妻双方身份证、结婚证都要，通常需双方到场' },
+      { type:'material', content:'离婚证（原件1份，复印件2份）+ 离婚协议（民政存档复印件）或法院判决书/调解书（原件1份，复印件2份）', showWhen:{ q_mortgage_marriage:['divorced'] }, special:true, note:'离婚协议/判决书需能体现该房产归属' },
+      { type:'material', content:'配偶死亡证明（原件1份，复印件2份）+ 原结婚证（原件1份，复印件2份）', showWhen:{ q_mortgage_marriage:['widowed'] }, special:true, note:'涉及继承/析产的，先办继承或析产确权再解押' },
+      { type:'material', content:'授权委托书（公证，原件1份）+ 受托人身份证（原件1份，复印件2份）', showWhen:{ q_entrust:['entrust'] }, special:true, note:'委托书需写明“办理抵押权注销登记”及房屋坐落' },
+      { type:'note', content:'产权人姓名/身份证号变更过的（改名字、换身份证号），先办变更登记再解押' }
+    ]},
+    { no:3, title:'第三步：办理抵押权注销登记', offices:[
+      'center_main','center_zwfw','center_shenhe','center_heping','center_huanggu','center_dadong',
+      'center_tiexi','center_yuhong','center_hunnan','center_shenbei','center_sujiatun','center_jingkai'
+    ], items:[
+      { type:'process', content:'抵押权登记（含注销）属全城通办：任一分中心窗口均可办，也可按房屋所在区就近选择' },
+      { type:'process', content:'窗口受理 → 审核 → 注销登簿，材料齐全一般当场办结，最长 1 个工作日' },
+      { type:'process', content:'不收取不动产登记费；银行代办的通常由银行预约批量办理' },
+      { type:'note', content:'线上办理：银行已开通“不动产登记直连”的，可在银行 App/网厅提交；否则仍需到窗口', showWhen:{ q_handle:['online'] }, special:true },
+      { type:'note', content:'到窗口前先电话确认银行材料是否备齐（结清证明、他项权证、盖章申请书）', showWhen:{ q_handle:['self'] } }
+    ]},
+    { no:4, title:'第四步：领取结果与后续', items:[
+      { type:'process', content:'注销完成后，不动产权证书“附记”注明抵押注销；换发新证的按回执领取' },
+      { type:'process', content:'可在“辽事通”/沈阳政务服务网查询并下载不动产登记电子证照、查询证明' },
+      { type:'note', content:'解押完成前不能过户、不能再抵押；买方贷款购房的，通常先解押再过户（带押过户除外）' },
+      { type:'note', content:'解押后马上出售的，保留结清证明、注销回执，税务/银行可能核验' },
+      { type:'note', content:'解押不收费，谨防“加急费/代办费”套路；银行代办不额外收费' }
+    ]}
+  ]
+};
+
+/* ---------- 2. 商业类税费 ---------- */
+SYFC.taxCommercial = {
+  updatedAt:'2026-12-22',
+  disclaimer:'商业类（非住宅）税费口径复杂，以下为政策提示，实际税额以主管税务机关核定为准',
+  items:[
+    { id:'com_qishui', name:'契税（买方）', detail:'非住宅（商铺、写字楼、公寓、车库等）契税税率 3%（辽宁省）；不适用住宅“140㎡及以下1%”等优惠。以税务核定为准。' },
+    { id:'com_vat', name:'增值税及附加（卖方）', detail:'个人转让非住宅按 5% 征收率缴纳增值税（按差额或全额，视取得方式与凭证）；附加税费按增值税额的 12% 计（城建税7%+教育费附加3%+地方教育附加2%）。' },
+    { id:'com_landvat', name:'土地增值税（卖方）', detail:'能提供评估价格和扣除凭证的，按四级超率累进税率 30%—60% 计算；不能提供的，按核定征收率征收（沈阳常见约 5%，以主管税务机关核定为准）。' },
+    { id:'com_iit', name:'个人所得税（卖方）', detail:'按“财产转让所得”20% 计征（转让收入－原值－合理费用）；不符合查账条件的可核定征收，常见 1%—3%，以税务核定为准。' },
+    { id:'com_stamp', name:'印花税（买卖双方）', detail:'产权转移书据按金额万分之五（0.05%）缴纳，买卖双方各自缴纳；非住宅不享受个人销售住宅免印花税政策。' },
+    { id:'com_property', name:'房产税（持有/出租）', detail:'自用：按房产原值一次减除 30% 后的余值 1.2%/年；出租：按租金收入 12%/年。个人出租住房另有优惠，非住宅不适用。' },
+    { id:'com_land', name:'城镇土地使用税（持有）', detail:'按房屋所在地段等级每平方米年税额计征，沈阳分等级标准，具体以主管税务机关核定为准。' },
+    { id:'com_diff', name:'与住宅的关键差异', detail:'非住宅不享受“满2年免增值税”“满五唯一免个税”“契税140㎡优惠”等住宅政策；综合税负通常明显高于住宅，交易前建议持合同到主管税务机关预核。' }
+  ],
+  payWays:[
+    '与住宅一样可“一窗受理”：登记窗口一次性收取登记+缴税材料，税务核税后微信支付/自助缴税机缴纳',
+    '土地增值税需评估或核定的，办理时间会延长，建议提前向税务窗口咨询',
+    '商业类交易金额大，建议先做税费预算再签约；保留原购房发票、契税票、装修发票等扣除凭证',
+    '具体税率、核定率以沈阳市税务局及各区分局口径为准'
+  ]
+};
+
+/* ---------- 3. 节假日办公时间通知 ---------- */
+SYFC.notices = {
+  updatedAt:'2026-12-22',
+  regular:[
+    { label:'周一至周五', value:'8:30—17:00' },
+    { label:'周六、周日', value:'9:00—17:00（部分大厅轮值，以公告为准）' },
+    { label:'取号截止', value:'工作日 16:30 / 周末 16:00（建议提前 30 分钟到场）' }
+  ],
+  holidays:[
+    { name:'元旦', period:'2027-01-01 至 01-03（预计）', status:'闭厅', note:'法定节假日，市/区登记大厅停止对外办公' },
+    { name:'春节', period:'2027-02-05 至 02-11（预计）', status:'闭厅', note:'长假期间部分大厅设值班窗口，仅咨询/紧急业务' },
+    { name:'清明节', period:'2027-04-03 至 04-05（预计）', status:'闭厅', note:'节前最后工作日 16:00 后停止取号' },
+    { name:'劳动节', period:'2027-05-01 至 05-05（预计）', status:'闭厅', note:'节后首日人流集中，建议线上预约' },
+    { name:'端午节', period:'2027-06-09 至 06-11（预计）', status:'闭厅', note:'以国务院办公厅通知为准' },
+    { name:'中秋节', period:'2027-09-15 至 09-17（预计）', status:'闭厅', note:'以国务院办公厅通知为准' },
+    { name:'国庆节', period:'2027-10-01 至 10-07（预计）', status:'闭厅', note:'长假期间线上渠道可办查询、预约' }
+  ],
+  tips:[
+    '法定节假日期间大厅不办公；节前最后一个工作日 16:00 后停止取号，节后首日人流集中，建议错峰或提前线上预约。',
+    '部分大厅在长假期间设值班窗口（仅咨询/紧急业务），以各分中心公告为准。',
+    '放假期间可线上办理：沈阳政务服务网、“辽事通”App、不动产登记网上办事大厅（查询、预约、部分抵押注销/变更业务）。',
+    '春节前为过户高峰，建议提前 1—2 周预约；继承、赠与等需公证的业务请先确认公证处排期。'
+  ],
+  channels:[
+    '沈阳政务服务网 · 不动产登记专区',
+    '“辽事通”App · 不动产登记',
+    '12345 政务服务便民热线（确认当日是否办公）'
+  ]
+};
+
+/* ---------- 4. 房贷计算器预设 ---------- */
+SYFC.loanPresets = {
+  commercial:{ name:'商业贷款', rate:3.50, note:'按 2026-12-21 5年期以上LPR 3.50% 预设，实际按银行加点执行' },
+  fund:{ name:'公积金贷款', rate:2.60, note:'5年以上公积金贷款利率 2.60%（2025-05 起），不跟随 LPR' }
+};
+
+/* ---------- 5. LPR 更新公告 ---------- */
+SYFC.lpr = {
+  updatedAt:'2026-12-21',
+  source:'中国人民银行授权全国银行间同业拆借中心公布',
+  latest:{
+    date:'2026-12-21', oneYear:3.00, fiveYear:3.50,
+    summary:'1年期、5年期以上均与上月持平，已连续19个月不变；最近一次调整为2025年5月20日（各降10个基点）。'
+  },
+  next:'2027-01-20（遇节假日顺延，9:30 公布）',
+  history:[
+    { date:'2026-12-21', oneYear:3.00, fiveYear:3.50, note:'持平（连续19个月）' },
+    { date:'2026-11-20', oneYear:3.00, fiveYear:3.50, note:'持平' },
+    { date:'2026-10-20', oneYear:3.00, fiveYear:3.50, note:'持平' },
+    { date:'2025-05-20', oneYear:3.00, fiveYear:3.50, note:'各降10个基点（最近一次调整）' },
+    { date:'2024-10-21', oneYear:3.10, fiveYear:3.60, note:'各降25个基点' },
+    { date:'2024-07-22', oneYear:3.35, fiveYear:3.85, note:'各降10个基点' },
+    { date:'2024-02-20', oneYear:3.45, fiveYear:3.95, note:'5年期以上降25个基点' },
+    { date:'2023-08-21', oneYear:3.45, fiveYear:4.20, note:'1年期降10个基点' }
+  ],
+  impact:[
+    '5年期以上LPR是房贷利率的定价基准：实际利率 = LPR + 合同约定加点，加点在合同期内一般不变。',
+    '存量房贷在重定价日（多为每年1月1日或放款对应日）按最新一期LPR调整；新发放房贷按最近一期LPR加点执行。',
+    '公积金贷款不跟随LPR，执行人民银行公积金贷款利率（5年以上 2.60%）。',
+    '查询渠道：中国人民银行官网、中国货币网（chinamoney.com.cn）、各银行手机银行。'
+  ]
+};
+
+/* 新增 FAQ */
+SYFC.faq.list.push(
+  { q:'还清贷款后怎么解押？要多久、花钱吗？', a:'先向银行申请结清并取得结清证明、他项权证（不动产登记证明）和盖章的注销申请书；再带身份证、房产证到任一分中心（抵押权登记全城通办）或通过银行线上直连办理抵押权注销登记。材料齐全一般当场办结，最长1个工作日，不收取登记费。' },
+  { q:'商业类房产税费为什么比住宅高？', a:'非住宅不享受住宅的满2年免增值税、满五唯一免个税、契税优惠等政策；卖方通常还涉及土地增值税（30%—60%超率累进或核定征收）和20%个人所得税，买方契税固定3%，双方另有万分之五印花税。具体以税务核定为准。' },
+  { q:'节假日能去大厅办吗？', a:'法定节假日期间市/区不动产登记大厅停止对外办公（部分大厅设值班窗口，仅咨询/紧急业务）；周六、周日通常9:00—17:00办公。放假期间可用“辽事通”/沈阳政务服务网办理查询、预约及部分线上业务。' },
+  { q:'LPR降了，我的房贷什么时候降？', a:'存量房贷在合同约定的重定价日（多为每年1月1日或放款对应日）按最新一期LPR调整，加点幅度不变；新发放房贷按最近一期LPR加点执行。公积金贷款不跟随LPR，执行人民银行公积金贷款利率。' }
+);

@@ -13,6 +13,24 @@
       <view class="i-arrow">›</view>
     </view>
   </view>
+  <view class="quick-tools">
+    <view class="quick-tool card" bindtap="goMortgage">
+      <view class="qt-ico">🏦</view>
+      <view class="qt-name">抵押解押</view>
+    </view>
+    <view class="quick-tool card" bindtap="goTools">
+      <view class="qt-ico">🧮</view>
+      <view class="qt-name">房贷计算器</view>
+    </view>
+    <view class="quick-tool card" bindtap="goTools">
+      <view class="qt-ico">📈</view>
+      <view class="qt-name">LPR公告</view>
+    </view>
+    <view class="quick-tool card" bindtap="goTools">
+      <view class="qt-ico">📅</view>
+      <view class="qt-name">节假日安排</view>
+    </view>
+  </view>
   <view class="quick-enter">
     <button class="btn-primary plain" bindtap="goOffices">机构大全（13登记点+公证处）</button>
   </view>
